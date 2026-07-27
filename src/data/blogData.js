@@ -1405,6 +1405,632 @@ export const blogsData = [
       </div>
     ),
   },
+  {
+    id: 9,
+    title: "B-Tree, GiST & GIN: Database Indexes Made Simple",
+    date: "July 27, 2026",
+    description:
+      "A plain-English tour of the three index types that make databases fast — how each one actually stores your data, when to reach for it, and the mistakes that quietly ruin query performance.",
+    readTime: "14 min read",
+    author: "Amit Kumar Ghosh",
+    tags: [
+      "Database",
+      "PostgreSQL",
+      "Indexing",
+      "B-Tree",
+      "GIN",
+      "GiST",
+      "Performance",
+      "Backend",
+    ],
+    content: (
+      <>
+        <div className="mb-8">
+          <p className="mb-4 text-justify">
+            Every backend developer eventually hits the same wall: a query that
+            ran in 5 milliseconds on your laptop now takes 12 seconds in
+            production. Someone says &quot;just add an index&quot; — you add
+            one, and nothing changes. The problem usually isn&apos;t that you
+            forgot an index. It&apos;s that you added the <em>wrong kind</em>.
+            Postgres ships several index types, and the three that matter most
+            are B-Tree, GiST, and GIN. Let&apos;s understand what each one
+            actually does, in plain language.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            The One Idea That Explains Everything
+          </h2>
+          <p className="mb-4 text-justify">
+            An index is not a magic &quot;make it fast&quot; switch. It is a
+            second copy of your data, stored in a shape that answers one
+            specific kind of question quickly. Think of a physical book. The
+            page numbers let you jump to page 240 instantly — that&apos;s a
+            sorted structure. The index at the back lets you find every page
+            mentioning &quot;photosynthesis&quot; — that&apos;s a completely
+            different structure. Neither one can do the other&apos;s job. Same
+            book, same content, two different shapes for two different
+            questions.
+          </p>
+          <p className="mb-4 text-justify">
+            So the real question is never &quot;should I add an index?&quot; It
+            is <strong>&quot;what shape is my question?&quot;</strong> Sorted
+            order, overlapping regions, or membership. Those three shapes map
+            almost perfectly onto B-Tree, GiST, and GIN.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            B-Tree: The Sorted Bookshelf
+          </h2>
+          <p className="mb-4 text-justify">
+            B-Tree is the default index in every database you have ever used. If
+            you write <code className="bg-gray-100 px-1 rounded">CREATE INDEX</code>{" "}
+            without saying anything else, you get a B-Tree. It works on one
+            simple assumption: your values can be lined up in a single sorted
+            order.
+          </p>
+          <p className="mb-4 text-justify">
+            Picture a librarian who keeps every book sorted by number. To find
+            book 63, she doesn&apos;t walk the shelves. She checks a sign that
+            says &quot;below 50 go left, above 50 go right,&quot; then another
+            sign, then another. Three or four signs later she is holding the
+            book. That is a B-Tree: a short, wide tree of signposts sitting on
+            top of a sorted list.
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 320"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="A B-Tree with a root node, two internal nodes, four sorted leaf nodes, and pointers down to the table rows on disk."
+            >
+              <defs>
+                <marker
+                  id="bt-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto"
+                >
+                  <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8" />
+                </marker>
+              </defs>
+
+              <rect x="290" y="20" width="120" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+              <text x="350" y="41" textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="600" fill="#1e3a8a">50</text>
+
+              <line x1="350" y1="62" x2="180" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+              <line x1="350" y1="62" x2="520" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+
+              <rect x="120" y="100" width="120" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+              <text x="180" y="121" textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="600" fill="#1e3a8a">20</text>
+              <rect x="460" y="100" width="120" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+              <text x="520" y="121" textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="600" fill="#1e3a8a">80</text>
+
+              <line x1="180" y1="142" x2="100" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+              <line x1="180" y1="142" x2="260" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+              <line x1="520" y1="142" x2="440" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+              <line x1="520" y1="142" x2="600" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#bt-arrow)" />
+
+              <rect x="30" y="178" width="140" height="40" rx="8" fill="#eff6ff" stroke="#60a5fa" strokeWidth="1.2" />
+              <text x="100" y="198" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#1e40af">1 – 19</text>
+              <rect x="190" y="178" width="140" height="40" rx="8" fill="#eff6ff" stroke="#60a5fa" strokeWidth="1.2" />
+              <text x="260" y="198" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#1e40af">20 – 49</text>
+              <rect x="370" y="178" width="140" height="40" rx="8" fill="#eff6ff" stroke="#60a5fa" strokeWidth="1.2" />
+              <text x="440" y="198" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#1e40af">50 – 79</text>
+              <rect x="530" y="178" width="140" height="40" rx="8" fill="#eff6ff" stroke="#60a5fa" strokeWidth="1.2" />
+              <text x="600" y="198" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#1e40af">80 +</text>
+
+              <line x1="170" y1="198" x2="190" y2="198" stroke="#60a5fa" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="330" y1="198" x2="370" y2="198" stroke="#60a5fa" strokeWidth="1.2" strokeDasharray="3 3" />
+              <line x1="510" y1="198" x2="530" y2="198" stroke="#60a5fa" strokeWidth="1.2" strokeDasharray="3 3" />
+
+              <line x1="100" y1="218" x2="100" y2="252" stroke="#cbd5e1" strokeWidth="1" markerEnd="url(#bt-arrow)" />
+              <line x1="260" y1="218" x2="260" y2="252" stroke="#cbd5e1" strokeWidth="1" markerEnd="url(#bt-arrow)" />
+              <line x1="440" y1="218" x2="440" y2="252" stroke="#cbd5e1" strokeWidth="1" markerEnd="url(#bt-arrow)" />
+              <line x1="600" y1="218" x2="600" y2="252" stroke="#cbd5e1" strokeWidth="1" markerEnd="url(#bt-arrow)" />
+
+              <rect x="30" y="254" width="640" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+              <text x="350" y="273" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#475569">Actual table rows on disk</text>
+
+              <text x="350" y="310" textAnchor="middle" fontSize="12" fill="#64748b">Leaves are chained together, so a range scan is just a walk sideways</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Two things make this fast. First, each node is one 8 KB disk page
+            holding hundreds of keys, so the tree stays about 3–4 levels deep
+            even for a billion rows. Second, because the leaves are stored in
+            sorted order and linked to each other, a range query doesn&apos;t
+            restart the search for every row — it finds the starting point once
+            and then walks.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`-- The default. Great for these query shapes:
+CREATE INDEX idx_orders_created ON orders (created_at);
+
+SELECT * FROM orders WHERE created_at = '2026-07-01';          -- equality
+SELECT * FROM orders WHERE created_at BETWEEN '2026-01-01'
+                                          AND '2026-06-30';     -- range
+SELECT * FROM orders ORDER BY created_at DESC LIMIT 20;         -- sorting, free
+SELECT max(created_at) FROM orders;                             -- one descent
+SELECT * FROM users WHERE email LIKE 'amit%';                   -- prefix = range`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            That last line is worth pausing on.{" "}
+            <code className="bg-gray-100 px-1 rounded">LIKE &apos;amit%&apos;</code>{" "}
+            works because a prefix <em>is</em> a range — everything between
+            &quot;amit&quot; and &quot;amiu&quot;. But{" "}
+            <code className="bg-gray-100 px-1 rounded">LIKE &apos;%amit%&apos;</code>{" "}
+            cannot use a B-Tree at all, because there is no starting point to
+            jump to. Hold that thought; GIN fixes it later.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            The Composite Index Trap
+          </h2>
+          <p className="mb-4 text-justify">
+            A multi-column B-Tree sorts lexicographically — like a phone book
+            sorted by last name, then first name. This single fact explains the
+            most common indexing bug in production:
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`CREATE INDEX idx_ab ON events (tenant_id, created_at);
+
+-- Uses the index
+SELECT * FROM events WHERE tenant_id = 42;
+SELECT * FROM events WHERE tenant_id = 42 AND created_at > now() - interval '1 day';
+
+-- Does NOT use the index (no leading column)
+SELECT * FROM events WHERE created_at > now() - interval '1 day';`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            In a phone book you cannot find everyone named &quot;Amit&quot;
+            without scanning every page, because first names are only sorted
+            <em> within</em> each last name. Same rule. Column order in a
+            composite index is a decision, not a formality.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Where B-Tree Gives Up
+          </h2>
+          <p className="mb-4 text-justify">
+            B-Tree knows exactly one trick: sorted order. Which means it is
+            helpless the moment your question has no natural line to sort along.
+            &quot;Which delivery zones overlap this neighbourhood?&quot;
+            &quot;Which meeting rooms are double-booked?&quot; &quot;Which
+            articles mention both &apos;rust&apos; and &apos;compiler&apos;?&quot;
+            You cannot sort shapes on a line. You cannot sort a bag of words on
+            a line. Different question shape, different index.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            GiST: Drawing Boxes Around Things
+          </h2>
+          <p className="mb-4 text-justify">
+            GiST stands for Generalized Search Tree, and the &quot;generalized&quot;
+            part is the point: it isn&apos;t really an index, it&apos;s a
+            <em> kit</em> for building one. Postgres supplies the tree
+            machinery; the data type supplies the meaning.
+          </p>
+          <p className="mb-4 text-justify">
+            The intuition is a moving company packing a warehouse. Instead of
+            sorting items, they group nearby things into labelled crates:
+            &quot;this crate covers the north-west corner.&quot; Bigger crates
+            contain smaller crates. To find a specific vase, you only open
+            crates whose label <em>could</em> contain it. Every internal node in
+            a GiST index holds a claim about everything beneath it — usually a
+            bounding box.
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 300"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Two bounding boxes drawn around groups of shapes. The boxes overlap in the middle, and a search point lands inside the overlap, meaning both branches must be opened."
+            >
+              <rect x="30" y="20" width="640" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="5 4" />
+              <text x="44" y="40" fontSize="12" fill="#64748b">Root: covers everything</text>
+
+              <rect x="60" y="60" width="290" height="165" rx="8" fill="#d1fae5" fillOpacity="0.55" stroke="#059669" strokeWidth="1.5" strokeDasharray="6 4" />
+              <text x="74" y="80" fontSize="13" fontWeight="600" fill="#065f46">Crate A</text>
+
+              <rect x="300" y="95" width="310" height="130" rx="8" fill="#ccfbf1" fillOpacity="0.55" stroke="#0d9488" strokeWidth="1.5" strokeDasharray="6 4" />
+              <text x="510" y="115" fontSize="13" fontWeight="600" fill="#115e59">Crate B</text>
+
+              <circle cx="120" cy="140" r="16" fill="#34d399" stroke="#047857" strokeWidth="1.2" />
+              <rect x="170" y="165" width="34" height="34" rx="4" fill="#34d399" stroke="#047857" strokeWidth="1.2" />
+              <polygon points="245,110 265,148 225,148" fill="#34d399" stroke="#047857" strokeWidth="1.2" />
+
+              <circle cx="420" cy="150" r="16" fill="#2dd4bf" stroke="#0f766e" strokeWidth="1.2" />
+              <rect x="500" y="150" width="34" height="34" rx="4" fill="#2dd4bf" stroke="#0f766e" strokeWidth="1.2" />
+              <polygon points="570,130 590,168 550,168" fill="#2dd4bf" stroke="#0f766e" strokeWidth="1.2" />
+
+              <rect x="312" y="180" width="26" height="26" rx="3" fill="#fecaca" stroke="#dc2626" strokeWidth="1.6" />
+              <text x="350" y="196" fontSize="12" fill="#b91c1c">your search lands here</text>
+
+              <text x="350" y="278" textAnchor="middle" fontSize="12" fill="#64748b">Crates can overlap — so this one search has to open both A and B</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Notice the overlap. This is the fundamental difference from a
+            B-Tree, where every value lives in exactly one place. In GiST,
+            boxes can overlap, so one search may have to walk down several
+            branches at once. GiST is also <em>lossy</em>: it hands back a list
+            of &quot;maybes&quot; and the database re-checks each one against the
+            real value. Slightly less efficient, dramatically more capable.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`-- 1. Geometry / maps (PostGIS)
+CREATE INDEX idx_zones_geom ON zones USING GIST (boundary);
+SELECT * FROM zones WHERE boundary && ST_MakeEnvelope(72.8, 19.0, 72.9, 19.1, 4326);
+
+-- 2. Ranges: "which bookings overlap this window?"
+CREATE INDEX idx_bookings_period ON bookings USING GIST (period);
+SELECT * FROM bookings WHERE period && tsrange('2026-08-01', '2026-08-05');
+
+-- 3. The killer feature: the database enforces "no double booking"
+ALTER TABLE bookings ADD CONSTRAINT no_overlap
+  EXCLUDE USING GIST (room_id WITH =, period WITH &&);
+
+-- 4. Nearest neighbour, sorted by real distance
+SELECT name FROM stores ORDER BY location <-> ST_Point(72.87, 19.07) LIMIT 5;`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            That third example is my favourite thing in Postgres. An exclusion
+            constraint means double-booking becomes <em>structurally
+            impossible</em> — no race conditions, no application-level locking,
+            no &quot;we check before inserting&quot; logic that breaks under
+            concurrency. And the fourth one, nearest-neighbour ordering, is
+            something no B-Tree can do at any price.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            GIN: The Index at the Back of the Book
+          </h2>
+          <p className="mb-4 text-justify">
+            GIN stands for Generalized Inverted Index, and it is built for
+            values that contain many things: an article contains many words, a
+            row contains an array of tags, a JSON document contains many keys.
+            The trick is right there in the name — it turns the relationship
+            inside out.
+          </p>
+          <p className="mb-4 text-justify">
+            Normally you go from a row to its contents. GIN flips it: from each
+            piece of content to the list of rows containing it. Exactly like the
+            index at the back of a textbook.
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 290"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Three rows of text on the left are inverted into a list on the right mapping each word to the row numbers that contain it."
+            >
+              <defs>
+                <marker
+                  id="gin-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path d="M0 0 L10 5 L0 10 z" fill="#d97706" />
+                </marker>
+              </defs>
+
+              <text x="40" y="32" fontSize="13" fontWeight="600" fill="#78350f">What you store</text>
+
+              <rect x="30" y="46" width="240" height="42" rx="8" fill="#fffbeb" stroke="#fbbf24" strokeWidth="1.2" />
+              <text x="46" y="67" dominantBaseline="central" fontSize="13" fill="#78350f">row 1 · the quick fox</text>
+              <rect x="30" y="98" width="240" height="42" rx="8" fill="#fffbeb" stroke="#fbbf24" strokeWidth="1.2" />
+              <text x="46" y="119" dominantBaseline="central" fontSize="13" fill="#78350f">row 2 · the lazy dog</text>
+              <rect x="30" y="150" width="240" height="42" rx="8" fill="#fffbeb" stroke="#fbbf24" strokeWidth="1.2" />
+              <text x="46" y="171" dominantBaseline="central" fontSize="13" fill="#78350f">row 3 · quick dog runs</text>
+
+              <line x1="290" y1="119" x2="380" y2="119" stroke="#d97706" strokeWidth="2" markerEnd="url(#gin-arrow)" />
+              <text x="335" y="104" textAnchor="middle" fontSize="12" fontWeight="600" fill="#b45309">invert</text>
+
+              <text x="410" y="32" fontSize="13" fontWeight="600" fill="#78350f">What GIN keeps</text>
+
+              <rect x="400" y="46" width="270" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
+              <text x="416" y="63" dominantBaseline="central" fontSize="13" fill="#78350f">dog</text>
+              <text x="654" y="63" textAnchor="end" dominantBaseline="central" fontSize="13" fill="#92400e">2, 3</text>
+
+              <rect x="400" y="86" width="270" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
+              <text x="416" y="103" dominantBaseline="central" fontSize="13" fill="#78350f">quick</text>
+              <text x="654" y="103" textAnchor="end" dominantBaseline="central" fontSize="13" fill="#92400e">1, 3</text>
+
+              <rect x="400" y="126" width="270" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
+              <text x="416" y="143" dominantBaseline="central" fontSize="13" fill="#78350f">the</text>
+              <text x="654" y="143" textAnchor="end" dominantBaseline="central" fontSize="13" fill="#92400e">1, 2</text>
+
+              <rect x="400" y="166" width="270" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
+              <text x="416" y="183" dominantBaseline="central" fontSize="13" fill="#78350f">fox</text>
+              <text x="654" y="183" textAnchor="end" dominantBaseline="central" fontSize="13" fill="#92400e">1</text>
+
+              <text x="350" y="240" textAnchor="middle" fontSize="12" fill="#64748b">Searching &quot;quick AND dog&quot; = fetch two small lists, intersect them, done</text>
+              <text x="350" y="264" textAnchor="middle" fontSize="12" fill="#64748b">One new row touches many keys — which is why writes cost more</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Searching for two words becomes a tiny set operation instead of a
+            table scan. That is why full-text search, tag filtering, and JSON
+            queries all lean on GIN.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`-- Full-text search
+CREATE INDEX idx_posts_search ON posts USING GIN (to_tsvector('english', body));
+SELECT * FROM posts
+ WHERE to_tsvector('english', body) @@ websearch_to_tsquery('rust compiler');
+
+-- Array containment: rows tagged with BOTH values
+CREATE INDEX idx_posts_tags ON posts USING GIN (tags);
+SELECT * FROM posts WHERE tags @> ARRAY['database', 'postgres'];
+
+-- JSONB. jsonb_path_ops is smaller and faster if you only need @>
+CREATE INDEX idx_events_payload ON events USING GIN (payload jsonb_path_ops);
+SELECT * FROM events WHERE payload @> '{"status": "failed"}';
+
+-- And the fix for that %substring% problem from earlier
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX idx_users_name_trgm ON users USING GIN (full_name gin_trgm_ops);
+SELECT * FROM users WHERE full_name ILIKE '%mit kum%';   -- now indexed!`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            The trigram index in that last block is genuinely magic the first
+            time you see it. It chops every string into three-character pieces
+            (&quot;amit&quot; becomes &quot;ami&quot;, &quot;mit&quot;) and
+            indexes those, so a search from the middle of a word suddenly has
+            something to look up. Here is roughly what that does to a
+            fuzzy-search query on a million-row table:
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 250"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Bar chart comparing query time for a fuzzy substring search: no index 2400 milliseconds, plain B-Tree 2380 milliseconds, GiST trigram 180 milliseconds, GIN trigram 35 milliseconds."
+            >
+              <text x="10" y="22" fontSize="13" fontWeight="600" fill="#334155">Fuzzy search: ILIKE &apos;%mit kum%&apos; on 1M rows</text>
+
+              <text x="185" y="55" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#475569">No index</text>
+              <rect x="195" y="40" width="420" height="30" rx="4" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
+              <text x="625" y="55" dominantBaseline="central" fontSize="12" fill="#475569">2400 ms</text>
+
+              <text x="185" y="103" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#475569">B-Tree</text>
+              <rect x="195" y="88" width="416" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" strokeWidth="1" />
+              <text x="621" y="103" dominantBaseline="central" fontSize="12" fill="#475569">2380 ms</text>
+
+              <text x="185" y="151" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#475569">GiST + trigram</text>
+              <rect x="195" y="136" width="32" height="30" rx="4" fill="#d1fae5" stroke="#059669" strokeWidth="1" />
+              <text x="237" y="151" dominantBaseline="central" fontSize="12" fill="#475569">180 ms</text>
+
+              <text x="185" y="199" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#475569">GIN + trigram</text>
+              <rect x="195" y="184" width="8" height="30" rx="2" fill="#fde68a" stroke="#d97706" strokeWidth="1" />
+              <text x="213" y="199" dominantBaseline="central" fontSize="12" fill="#475569">35 ms</text>
+
+              <text x="10" y="238" fontSize="11" fill="#94a3b8">Illustrative figures — the point is the order of magnitude, not the exact numbers. Always measure your own data.</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Look at the second bar. The B-Tree index exists, it is sitting right
+            there on the correct column, and it does nothing. This is the
+            &quot;I added an index and it didn&apos;t help&quot; moment,
+            visualised.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            The Catch: GIN Writes Are Slow
+          </h2>
+          <p className="mb-4 text-justify">
+            Nothing is free. When you insert one blog post, a B-Tree adds one
+            entry. A GIN index adds one entry <em>per distinct word</em> —
+            potentially hundreds. On write-heavy tables this hurts. Postgres
+            softens the blow with a pending list that batches new entries and
+            flushes them later, but that has its own cost: every read must also
+            scan that unsorted pending area, which is why GIN query times can
+            get spiky right before a vacuum.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`-- Bulk loading? Turn off the pending list, load, then rebuild.
+ALTER INDEX idx_posts_search SET (fastupdate = off);
+
+-- Check what your indexes actually cost you
+SELECT indexrelname,
+       pg_size_pretty(pg_relation_size(indexrelid)) AS size,
+       idx_scan AS times_used
+  FROM pg_stat_user_indexes
+ WHERE relname = 'posts'
+ ORDER BY pg_relation_size(indexrelid) DESC;`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            Run that second query on your production database sometime. Almost
+            everyone finds at least one large index with{" "}
+            <code className="bg-gray-100 px-1 rounded">times_used = 0</code> —
+            pure write overhead and disk cost, buying nothing.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Quick Reference: Which One Do I Want?
+          </h2>
+
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-blue-50">
+                  <th className="border border-gray-300 px-3 py-2 text-left font-semibold">
+                    Your question sounds like
+                  </th>
+                  <th className="border border-gray-300 px-3 py-2 text-left font-semibold">
+                    Use
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border border-gray-300 px-3 py-2">
+                    Equals, greater than, between, sort, starts-with
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-blue-700">
+                    B-Tree
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className="border border-gray-300 px-3 py-2">
+                    Do these dates / rooms / shapes overlap?
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-emerald-700">
+                    GiST
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 px-3 py-2">
+                    What are the 5 nearest points to me?
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-emerald-700">
+                    GiST
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className="border border-gray-300 px-3 py-2">
+                    Prevent double-booking at the database level
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-emerald-700">
+                    GiST (exclusion)
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 px-3 py-2">
+                    Search text, match tags, query inside JSON
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-amber-700">
+                    GIN
+                  </td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className="border border-gray-300 px-3 py-2">
+                    Fuzzy / substring matching anywhere in a string
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-amber-700">
+                    GIN + pg_trgm
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 px-3 py-2">
+                    Huge append-only table, data already in time order
+                  </td>
+                  <td className="border border-gray-300 px-3 py-2 font-medium text-gray-700">
+                    BRIN (the cheap fourth option)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Four Mistakes Worth Avoiding
+          </h2>
+          <ul className="list-disc pl-6 mb-4 space-y-2">
+            <li className="text-justify">
+              <strong>Indexing every column individually.</strong> Postgres can
+              combine indexes, but one well-ordered composite index usually
+              beats five single-column ones — and costs far less on writes.
+            </li>
+            <li className="text-justify">
+              <strong>Wrapping the indexed column in a function.</strong>{" "}
+              <code className="bg-gray-100 px-1 rounded">WHERE lower(email) = ...</code>{" "}
+              skips a plain index on{" "}
+              <code className="bg-gray-100 px-1 rounded">email</code>. Either
+              index the expression itself, or stop transforming the column.
+            </li>
+            <li className="text-justify">
+              <strong>Indexing a column with three distinct values.</strong> If
+              a query returns 30% of the table, jumping back and forth to the
+              heap is slower than just reading the whole thing. The planner
+              knows this, which is why it ignores your index.
+            </li>
+            <li className="text-justify">
+              <strong>Trusting timings instead of plans.</strong> Run{" "}
+              <code className="bg-gray-100 px-1 rounded">
+                EXPLAIN (ANALYZE, BUFFERS)
+              </code>
+              . Buffer counts tell you how much data was actually touched, which
+              is the number that survives a warm cache and a different machine.
+            </li>
+          </ul>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Conclusion
+          </h2>
+          <p className="mb-4 text-justify">
+            Indexes stop being intimidating once you stop thinking of them as a
+            performance setting and start thinking of them as data structures
+            with opinions. B-Tree believes everything can be sorted on a line,
+            and it is brilliant whenever that is true. GiST believes things live
+            in regions that can overlap, which unlocks maps, calendars, and
+            nearest-neighbour search. GIN believes a value is a bag of smaller
+            pieces, which is what makes text search and JSON queries fast.
+          </p>
+          <p className="mb-4 text-justify">
+            So next time a query crawls, don&apos;t reach for{" "}
+            <code className="bg-gray-100 px-1 rounded">CREATE INDEX</code> on
+            reflex. Read the{" "}
+            <code className="bg-gray-100 px-1 rounded">WHERE</code> clause out
+            loud and ask what shape the question is. The right index almost
+            always announces itself.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Further Reading:
+            <a
+              key="1"
+              href="https://www.postgresql.org/docs/current/indexes-types.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+            >
+              [Link]
+            </a>
+          </h2>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Categories/Tags:
+          </h2>
+          <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
+            <li>[Database]</li>
+            <li>[PostgreSQL]</li>
+            <li>[Indexing]</li>
+            <li>[B-Tree]</li>
+            <li>[GIN]</li>
+            <li>[GiST]</li>
+            <li>[Performance]</li>
+            <li>[Backend]</li>
+          </ul>
+        </div>
+      </>
+    ),
+  }
 
 ];
 
