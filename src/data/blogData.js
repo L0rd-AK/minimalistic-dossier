@@ -1,7 +1,7 @@
 export const blogsData = [
   {
     id: 1,
-    title: "Lynx: Tiktok's React Native killer?",
+    title: "Lynx: TikTok's React Native Killer?",
     date: "April 10, 2025",
     description:
       "Exploring Lynx, ByteDance's new cross-platform mobile development framework that aims to revolutionize the industry.",
@@ -98,44 +98,30 @@ export const blogsData = [
             high-quality mobile apps efficiently.
           </p>
 
-          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-            Inspired By:
+          <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+            <span className="font-semibold text-gray-700">Inspired by:</span>{" "}
             <a
-              key="1"
               href="https://youtu.be/No0k-TMRuMA?si=89YrKJOdn675uKIW"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+              className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
             >
-              [Link]
+              the original video on YouTube
             </a>
-          </h2>
-
-          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-            Categories/Tags:
-          </h2>
-          <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
-            <li>[Lynx]</li>
-            <li>[Mobile Development]</li>
-            <li>[Cross-Platform]</li>
-            <li>[React Native]</li>
-            <li>[Flutter]</li>
-            <li>[TikTok]</li>
-            <li>[ByteDance]</li>
-          </ul>
+          </div>
         </div>
       </>
     ),
   },
   {
-  "id": 7,
-  "title": "Decoding the AI Landscape: A Guide to Key Models and Their Strengths",
-  "date": "April 11, 2025",
-  "description": "Navigate the world of Artificial Intelligence with this overview of prominent AI models and their specialized capabilities, from understanding language to generating images.",
-  "readTime": "8 min read",
-  "author": "Amit Kumar Ghosh",
-  "tags": ["AI Models", "Large Language Models", "Generative AI", "Computer Vision", "Machine Learning"],
-  "content": (
+  id: 7,
+  title: "Decoding the AI Landscape: A Guide to Key Models and Their Strengths",
+  date: "April 11, 2025",
+  description: "Navigate the world of Artificial Intelligence with this overview of prominent AI models and their specialized capabilities, from understanding language to generating images.",
+  readTime: "8 min read",
+  author: "Amit Kumar Ghosh",
+  tags: ["AI Models", "Large Language Models", "Generative AI", "Computer Vision", "Machine Learning"],
+  content: (
     <>
       <div className="mb-8">
         <p className="mb-4 text-justify">
@@ -224,6 +210,65 @@ export const blogsData = [
         </ul>
 
         <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+          Models at a Glance
+        </h2>
+        <div className="overflow-x-auto mb-6">
+          <table className="table-auto w-full border-collapse border border-gray-200">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className="border border-gray-200 px-4 py-2 text-left">Model</th>
+                <th className="border border-gray-200 px-4 py-2 text-left">Strong Side</th>
+                <th className="border border-gray-200 px-4 py-2 text-left">Official Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">GPT-4o</td>
+                <td className="border border-gray-200 px-4 py-2">Multimodal understanding (text, image, audio, video)</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://openai.com/gpt-4o" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">openai.com/gpt-4o</a>
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">Claude 3.7 Sonnet</td>
+                <td className="border border-gray-200 px-4 py-2">Code generation & advanced reasoning with diagrams</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">anthropic.com</a>
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">Gemini 2.5 Pro</td>
+                <td className="border border-gray-200 px-4 py-2">High-quality responses and robust reasoning</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://ai.google/models/gemini" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">ai.google/models/gemini</a>
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">BERT</td>
+                <td className="border border-gray-200 px-4 py-2">Contextual language understanding for search & QA</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://github.com/google-research/bert" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">github.com/google-research/bert</a>
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">LLaMA</td>
+                <td className="border border-gray-200 px-4 py-2">Versatile NLP tasks: conversation, summarization, translation</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://ai.facebook.com/blog/large-language-model-llama-meta-ai" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">facebook.com/llama</a>
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-200 px-4 py-2">PaLM 2</td>
+                <td className="border border-gray-200 px-4 py-2">Commonsense reasoning & multilingual coding</td>
+                <td className="border border-gray-200 px-4 py-2">
+                  <a href="https://developers.generativeai.google/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">developers.generativeai.google</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
           Conclusion
         </h2>
         <p className="mb-4 text-justify">
@@ -231,100 +276,12 @@ export const blogsData = [
         </p>
 
         <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Explore Further:
+          Explore Further
         </h2>
         <ul className="list-disc pl-6 mb-4">
           <li>Learn more about specific models through their official documentation and research papers.</li>
           <li>Experiment with different AI platforms and APIs to experience their capabilities firsthand.</li>
           <li>Stay updated with the latest advancements in the rapidly evolving field of Artificial Intelligence.</li>
-        </ul>
-        <div>
-          {/* Table of LLM Models */}
-        <table className="table-auto w-full mb-6 border-collapse border border-gray-200">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-200 px-4 py-2 text-left">Model</th>
-              <th className="border border-gray-200 px-4 py-2 text-left">Strong Side</th>
-              <th className="border border-gray-200 px-4 py-2 text-left">Official Link</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">GPT-4o</td>
-              <td className="border border-gray-200 px-4 py-2">Multimodal understanding (text, image, audio, video)</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://openai.com/gpt-4o" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">openai.com/gpt-4o</a>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Claude 3.7 Sonnet</td>
-              <td className="border border-gray-200 px-4 py-2">Code generation & advanced reasoning with diagrams</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">anthropic.com</a>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Gemini 2.5 Pro</td>
-              <td className="border border-gray-200 px-4 py-2">High-quality responses and robust reasoning</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://ai.google/models/gemini" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">ai.google/models/gemini</a>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">BERT</td>
-              <td className="border border-gray-200 px-4 py-2">Contextual language understanding for search & QA</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://github.com/google-research/bert" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">github.com/google-research/bert</a>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">LLaMA</td>
-              <td className="border border-gray-200 px-4 py-2">Versatile NLP tasks: conversation, summarization, translation</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://ai.facebook.com/blog/large-language-model-llama-meta-ai" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">facebook.com/llama</a>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">PaLM 2</td>
-              <td className="border border-gray-200 px-4 py-2">Commonsense reasoning & multilingual coding</td>
-              <td className="border border-gray-200 px-4 py-2">
-                <a href="https://developers.generativeai.google/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">developers.generativeai.google</a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <ul className="list-disc pl-6 mb-4">
-          <li>
-            <strong className="font-semibold">GPT-4o</strong>: Excels in multimodal tasks, seamlessly integrating text, image, audio, and video understanding. It's known for providing fast and accurate explanations, handling multilingual prompts effectively, and demonstrating strong visual reasoning capabilities.
-          </li>
-          <li>
-            <strong className="font-semibold">Claude 3.7 Sonnet</strong>: Highly proficient in code generation and debugging, and demonstrates advanced reasoning with complex diagrams and technical documentation.
-          </li>
-          <li>
-            <strong className="font-semibold">Gemini 2.5 Pro</strong>: Delivers high-quality responses and exhibits strong reasoning abilities across a range of topics.
-          </li>
-          <li>
-            <strong className="font-semibold">BERT</strong>: Stands out for its contextual understanding of language, making it highly effective for tasks like search, text analysis, and question answering.
-          </li>
-          <li>
-            <strong className="font-semibold">LLaMA</strong>: A versatile model adept at natural language processing, powering conversational AI, performing text analysis and summarization, assisting with coding tasks, and handling language translation.
-          </li>
-          <li>
-            <strong className="font-semibold">PaLM 2</strong>: Known for its strong commonsense reasoning, coding proficiency across multiple languages, and accurate multilingual translation capabilities.
-          </li>
-        </ul>
-        </div>
-
-        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Categories/Tags:
-        </h2>
-        <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
-          <li>[AI Models]</li>
-          <li>[Large Language Models]</li>
-          <li>[Generative AI]</li>
-          <li>[Computer Vision]</li>
-          <li>[Machine Learning]</li>
         </ul>
       </div>
     </>
@@ -480,28 +437,17 @@ export const blogsData = [
           who decide that reading just isn't for them.
         </p>
 
-        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Inspired By:
+        <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+          <span className="font-semibold text-gray-700">Inspired by:</span>{" "}
           <a
-            key="1"
             href="https://youtu.be/A3wJcF0t0bQ?si=HB8lcEaIndWGTG6y"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+            className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
           >
-            [Link]
+            the original video on YouTube
           </a>
-        </h2>
-
-        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Categories/Tags:
-        </h2>
-        <ul className="flex flex-wrap gap-2 text-sm text-gray-500 mb-4">
-          <li>[Reading]</li>
-          <li>[Education]</li>
-          <li>[Literacy]</li>
-          <li>[Technology]</li>
-        </ul>
+        </div>
       </div>
     ),
   },
@@ -696,9 +642,9 @@ export const blogsData = [
           The <strong>Find</strong> operation locates the root (leader) of an
           element’s set. Starting from an element, we follow its parent pointers
           until we reach a node that is its own parent—the root. For example, if
-          we have a chain like <code>0 → 1 → 4</code>, calling{" "}
-          <code>Find(0)</code> traces through <code>0</code> to <code>1</code>{" "}
-          to <code>4</code>, returning <code>4</code> as the root.
+          we have a chain like <code className="bg-gray-100 px-1 rounded">0 → 1 → 4</code>, calling{" "}
+          <code className="bg-gray-100 px-1 rounded">Find(0)</code> traces through <code className="bg-gray-100 px-1 rounded">0</code> to <code className="bg-gray-100 px-1 rounded">1</code>{" "}
+          to <code className="bg-gray-100 px-1 rounded">4</code>, returning <code className="bg-gray-100 px-1 rounded">4</code> as the root.
         </p>
 
         <h3 className="font-semibold text-lg mb-1">Union: Merging Groups</h3>
@@ -708,14 +654,14 @@ export const blogsData = [
           <ol className="list-decimal pl-6">
             <li>
               Finding the roots of the two elements’ sets using{" "}
-              <code>Find</code>.
+              <code className="bg-gray-100 px-1 rounded">Find</code>.
             </li>
             <li>Making one root the parent of the other, merging the trees.</li>
           </ol>
-          For instance, to merge sets <code>[0,1]</code> (root <code>1</code>)
-          and <code>{4}</code> (root <code>4</code>), we set{" "}
-          <code>parent[4] = 1</code>, creating a single set{" "}
-          <code>[0, 1, 4]</code>.
+          For instance, to merge sets <code className="bg-gray-100 px-1 rounded">[0,1]</code> (root <code className="bg-gray-100 px-1 rounded">1</code>)
+          and <code className="bg-gray-100 px-1 rounded">{"{4}"}</code> (root <code className="bg-gray-100 px-1 rounded">4</code>), we set{" "}
+          <code className="bg-gray-100 px-1 rounded">parent[4] = 1</code>, creating a single set{" "}
+          <code className="bg-gray-100 px-1 rounded">[0, 1, 4]</code>.
         </p>
 
         <h3 className="font-semibold text-lg mb-1">
@@ -724,11 +670,11 @@ export const blogsData = [
         <p className="mb-4 text-justify">
           Without optimization, following long chains of parents can be slow.
           That’s where <strong>Path Compression</strong> comes in. During a{" "}
-          <code>Find</code> operation, we make every element in the path point
+          <code className="bg-gray-100 px-1 rounded">Find</code> operation, we make every element in the path point
           directly to the root, flattening the tree. So, if we have{" "}
-          <code>0 → 1 → 4</code>, after <code>Find(0)</code>, it becomes{" "}
-          <code>0 → 4</code>, <code>1 → 4</code>. This makes future{" "}
-          <code>Find</code> calls lightning-fast!
+          <code className="bg-gray-100 px-1 rounded">0 → 1 → 4</code>, after <code className="bg-gray-100 px-1 rounded">Find(0)</code>, it becomes{" "}
+          <code className="bg-gray-100 px-1 rounded">0 → 4</code>, <code className="bg-gray-100 px-1 rounded">1 → 4</code>. This makes future{" "}
+          <code className="bg-gray-100 px-1 rounded">Find</code> calls lightning-fast!
         </p>
 
         <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
@@ -750,7 +696,7 @@ export const blogsData = [
           </li>
         </ul>
         <p className="mb-4 text-justify">
-          This keeps trees shallow, reducing the time for <code>Find</code>{" "}
+          This keeps trees shallow, reducing the time for <code className="bg-gray-100 px-1 rounded">Find</code>{" "}
           operations. Combined with Path Compression, it makes DSU incredibly
           efficient.
         </p>
@@ -763,66 +709,64 @@ export const blogsData = [
           Path Compression and Union by Rank. This code is easy to understand
           and perfect for demonstrating how DSU works.
         </p>
-        <pre className="bg-gray-100 p-4 rounded mb-4 overflow-x-auto">
-          <code>
-            {`#include <vector>
-            class DSU {
-            private:
-                std::vector<int> parent; // Tracks the parent of each element
-                std::vector<int> rank;   // Tracks the height (rank) of each set
+        <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+          <code>{`#include <vector>
+class DSU {
+private:
+    std::vector<int> parent; // Tracks the parent of each element
+    std::vector<int> rank;   // Tracks the height (rank) of each set
 
-            public:
-                // Initialize DSU with n elements
-                DSU(int n) {
-                    parent.resize(n);
-                    rank.resize(n, 0); // All ranks start at 0
-                    for (int i = 0; i < n; ++i) {
-                        parent[i] = i; // Each element is its own parent
-                    }
-                }
+public:
+    // Initialize DSU with n elements
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0); // All ranks start at 0
+        for (int i = 0; i < n; ++i) {
+            parent[i] = i; // Each element is its own parent
+        }
+    }
 
-                // Find the root with Path Compression
-                int find(int x) {
-                    if (parent[x] != x) {
-                        parent[x] = find(parent[x]); // Path Compression
-                    }
-                    return parent[x];
-                }
+    // Find the root with Path Compression
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]); // Path Compression
+        }
+        return parent[x];
+    }
 
-                // Merge sets using Union by Rank
-                void unionSets(int x, int y) {
-                    int rootX = find(x);
-                    int rootY = find(y);
-                    if (rootX == rootY) return;
-                    if (rank[rootX] > rank[rootY]) {
-                        parent[rootY] = rootX;
-                    } else if (rank[rootX] < rank[rootY]) {
-                        parent[rootX] = rootY;
-                    } else {
-                        parent[rootY] = rootX;
-                        rank[rootX]++;
-                    }
-                }
-            };
+    // Merge sets using Union by Rank
+    void unionSets(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) return;
+        if (rank[rootX] > rank[rootY]) {
+            parent[rootY] = rootX;
+        } else if (rank[rootX] < rank[rootY]) {
+            parent[rootX] = rootY;
+        } else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+    }
+};
 
-            // Example usage
-            #include <iostream>
+// Example usage
+#include <iostream>
 
-            int main() {
-                DSU dsu(5); // Create DSU with 5 elements (0, 1, 2, 3, 4)
-                dsu.unionSets(0, 1); // Merge 0 and 1
-                dsu.unionSets(2, 3); // Merge 2 and 3
-                dsu.unionSets(1, 4); // Merge 1 and 4
-                std::cout << "Root of 0: " << dsu.find(0) << std::endl;
-                std::cout << "Root of 2: " << dsu.find(2) << std::endl;
-                return 0;
-            }`}
-          </code>
+int main() {
+    DSU dsu(5); // Create DSU with 5 elements (0, 1, 2, 3, 4)
+    dsu.unionSets(0, 1); // Merge 0 and 1
+    dsu.unionSets(2, 3); // Merge 2 and 3
+    dsu.unionSets(1, 4); // Merge 1 and 4
+    std::cout << "Root of 0: " << dsu.find(0) << std::endl;
+    std::cout << "Root of 2: " << dsu.find(2) << std::endl;
+    return 0;
+}`}</code>
         </pre>
         <p className="mb-4 text-justify">
           In this example, we create a DSU with 5 elements and perform unions to
-          form sets <code>[0, 1, 4]</code> and <code>[2, 3]</code>. The{" "}
-          <code>find</code> calls show the roots of the sets, demonstrating how
+          form sets <code className="bg-gray-100 px-1 rounded">[0, 1, 4]</code> and <code className="bg-gray-100 px-1 rounded">[2, 3]</code>. The{" "}
+          <code className="bg-gray-100 px-1 rounded">find</code> calls show the roots of the sets, demonstrating how
           DSU tracks groups.
         </p>
 
@@ -860,8 +804,8 @@ export const blogsData = [
         </p>
         <ul className="list-disc pl-6 mb-4">
           <li>
-            <strong>Without Optimizations</strong>: <code>Find</code> and{" "}
-            <code>Union</code> can take O(n) time in the worst case, where n is
+            <strong>Without Optimizations</strong>: <code className="bg-gray-100 px-1 rounded">Find</code> and{" "}
+            <code className="bg-gray-100 px-1 rounded">Union</code> can take O(n) time in the worst case, where n is
             the number of elements.
           </li>
           <li>
@@ -885,8 +829,8 @@ export const blogsData = [
         <p className="mb-4 text-justify">
           Disjoint Set Union (Union-Find) is a fascinating and powerful data
           structure that simplifies complex problems involving grouping and
-          connectivity. By mastering its core operations—<code>Find</code> and{" "}
-          <code>Union</code>—and leveraging optimizations like Path Compression
+          connectivity. By mastering its core operations—<code className="bg-gray-100 px-1 rounded">Find</code> and{" "}
+          <code className="bg-gray-100 px-1 rounded">Union</code>—and leveraging optimizations like Path Compression
           and Union by Rank, you can solve problems like cycle detection and
           Minimum Spanning Trees with ease. Whether you’re building a social
           network or analyzing graph structures, DSU is a tool you’ll want in
@@ -894,30 +838,17 @@ export const blogsData = [
           to see DSU in action!
         </p>
 
-        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Inspired By:
-        </h2>
-        <p className="mb-4">
+        <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+          <span className="font-semibold text-gray-700">Further reading:</span>{" "}
           <a
-            key="1"
             href="https://cp-algorithms.com/data_structures/disjoint_set_union.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+            className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
           >
-            [CP Algorithms: Disjoint Set Union]
+            CP-Algorithms: Disjoint Set Union
           </a>
-        </p>
-
-        <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-          Categories/Tags:
-        </h2>
-        <ul className="flex flex-wrap gap-2 text-sm text-gray-500 mb-4">
-          <li>[Data Structures]</li>
-          <li>[Algorithms]</li>
-          <li>[Union-Find]</li>
-          <li>[Graph Theory]</li>
-        </ul>
+        </div>
       </div>
     ),
   },
@@ -926,7 +857,7 @@ export const blogsData = [
   title: "ডিসজয়েন্ট সেট ইউনিয়ন (ইউনিয়ন-ফাইন্ড): একটি শক্তিশালী ডেটা স্ট্রাকচার",
   date: "১৫ মে, ২০২৫",
   description: "ডিসজয়েন্ট সেট ইউনিয়ন (ইউনিয়ন-ফাইন্ড) ডেটা স্ট্রাকচার সম্পর্কে জানুন, এটি কীভাবে কাজ করে, এর অপটিমাইজেশন, এবং গ্রাফ সংযোগের মতো সমস্যা সমাধানে এর ব্যবহার।",
-  readTime: "১২ মিনিট ",
+  readTime: "১২ মিনিট",
   author: "অমিত কুমার ঘোষ",
   tags: ["ডেটা স্ট্রাকচার", "অ্যালগরিদম", "ইউনিয়ন-ফাইন্ড", "গ্রাফ তত্ত্ব"],
   content: (
@@ -957,22 +888,22 @@ export const blogsData = [
 
       <h3 className="font-semibold text-lg mb-1">Find: নেতা খুঁজে বের করা</h3>
       <p className="mb-4 text-justify">
-        <strong>Find</strong> অপারেশন কোনো উপাদানের সেটের রুট বা নেতা খুঁজে বের করে। আমরা উপাদান থেকে তার প্যারেন্টের দিকে যাই, যতক্ষণ না এমন একটি নোড পাই যার প্যারেন্ট সে নিজেই—এটাই রুট। উদাহরণস্বরূপ, যদি আমাদের থাকে <code>0 → 1 → 4</code>, তাহলে <code>Find(0)</code> করলে আমরা <code>0</code> থেকে <code>1</code>, তারপর <code>1</code> থেকে <code>4</code> যাবো এবং <code>4</code> পাবো।
+        <strong>Find</strong> অপারেশন কোনো উপাদানের সেটের রুট বা নেতা খুঁজে বের করে। আমরা উপাদান থেকে তার প্যারেন্টের দিকে যাই, যতক্ষণ না এমন একটি নোড পাই যার প্যারেন্ট সে নিজেই—এটাই রুট। উদাহরণস্বরূপ, যদি আমাদের থাকে <code className="bg-gray-100 px-1 rounded">0 → 1 → 4</code>, তাহলে <code className="bg-gray-100 px-1 rounded">Find(0)</code> করলে আমরা <code className="bg-gray-100 px-1 rounded">0</code> থেকে <code className="bg-gray-100 px-1 rounded">1</code>, তারপর <code className="bg-gray-100 px-1 rounded">1</code> থেকে <code className="bg-gray-100 px-1 rounded">4</code> যাবো এবং <code className="bg-gray-100 px-1 rounded">4</code> পাবো।
       </p>
 
       <h3 className="font-semibold text-lg mb-1">Union: গ্রুপ এক করা</h3>
       <p className="mb-4 text-justify">
         <strong>Union</strong> অপারেশন দুটি সেটকে এক করে দেয়। এটি এভাবে কাজ করে:
         <ol className="list-decimal pl-6">
-          <li><code>Find</code> দিয়ে দুটি উপাদানের রুট খুঁজি।</li>
+          <li><code className="bg-gray-100 px-1 rounded">Find</code> দিয়ে দুটি উপাদানের রুট খুঁজি।</li>
           <li>একটি রুটকে অন্য রুটের প্যারেন্ট করে গাছগুলো এক করি।</li>
         </ol>
-        উদাহরণ: <code>[0, 1]</code> (রুট <code>1</code>) এবং <code>{4}</code> (রুট <code>4</code>) এক করতে, আমরা <code>parent[4] = 1</code> করি, ফলে একটি সেট হয় <code>[0, 1, 4]</code>।
+        উদাহরণ: <code className="bg-gray-100 px-1 rounded">[0, 1]</code> (রুট <code className="bg-gray-100 px-1 rounded">1</code>) এবং <code className="bg-gray-100 px-1 rounded">{"{4}"}</code> (রুট <code className="bg-gray-100 px-1 rounded">4</code>) এক করতে, আমরা <code className="bg-gray-100 px-1 rounded">parent[4] = 1</code> করি, ফলে একটি সেট হয় <code className="bg-gray-100 px-1 rounded">[0, 1, 4]</code>।
       </p>
 
       <h3 className="font-semibold text-lg mb-1">Path Compression: দ্রুত করার কৌশল</h3>
       <p className="mb-4 text-justify">
-        লম্বা প্যারেন্ট চেইন থাকলে Find ধীর হতে পারে। তাই আমরা <strong>Path Compression</strong> ব্যবহার করি। <code>Find</code> করার সময়, পথের সব উপাদানকে সরাসরি রুটের সাথে যুক্ত করি, গাছ সমতল করে। যেমন, <code>0 → 1 → 4</code> থাকলে, <code>Find(0)</code> করার পর এটি হয় <code>0 → 4</code>, <code>1 → 4</code>। এর ফলে পরবর্তী <code>Find</code> দ্রুত হয়!
+        লম্বা প্যারেন্ট চেইন থাকলে Find ধীর হতে পারে। তাই আমরা <strong>Path Compression</strong> ব্যবহার করি। <code className="bg-gray-100 px-1 rounded">Find</code> করার সময়, পথের সব উপাদানকে সরাসরি রুটের সাথে যুক্ত করি, গাছ সমতল করে। যেমন, <code className="bg-gray-100 px-1 rounded">0 → 1 → 4</code> থাকলে, <code className="bg-gray-100 px-1 rounded">Find(0)</code> করার পর এটি হয় <code className="bg-gray-100 px-1 rounded">0 → 4</code>, <code className="bg-gray-100 px-1 rounded">1 → 4</code>। এর ফলে পরবর্তী <code className="bg-gray-100 px-1 rounded">Find</code> দ্রুত হয়!
       </p>
 
       <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">অপটিমাইজেশন: Union by Rank</h2>
@@ -984,72 +915,70 @@ export const blogsData = [
         <li>র‍্যাঙ্ক সমান হলে, একটিকে প্যারেন্ট করে এর র‍্যাঙ্ক ১ বাড়াই।</li>
       </ul>
       <p className="mb-4 text-justify">
-        এটি গাছের উচ্চতা কমায়, ফলে <code>Find</code> অপারেশন দ্রুত হয়। Path Compression এর সাথে এটি DSU কে অত্যন্ত কার্যকর করে।
+        এটি গাছের উচ্চতা কমায়, ফলে <code className="bg-gray-100 px-1 rounded">Find</code> অপারেশন দ্রুত হয়। Path Compression এর সাথে এটি DSU কে অত্যন্ত কার্যকর করে।
       </p>
 
       <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">বাস্তব উদাহরণ: C++ কোড</h2>
       <p className="mb-4 text-justify">
         চলো, একটি সহজ C++ কোড দিয়ে DSU কীভাবে কাজ করে তা দেখি। এই কোডে Path Compression এবং Union by Rank ব্যবহৃত হয়েছে, এবং এটি বোঝা সহজ।
       </p>
-      <pre className="bg-gray-100 p-4 rounded mb-4 overflow-x-auto">
-        <code>
-        {`#include <vector>
+      <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+        <code>{`#include <vector>
 
-        class DSU {
-        private:
-            std::vector<int> parent; // প্রতিটি উপাদানের প্যারেন্ট ট্র্যাক করে
-            std::vector<int> rank;   // প্রতিটি সেটের উচ্চতা (র‍্যাঙ্ক) ট্র্যাক করে
+class DSU {
+private:
+    std::vector<int> parent; // প্রতিটি উপাদানের প্যারেন্ট ট্র্যাক করে
+    std::vector<int> rank;   // প্রতিটি সেটের উচ্চতা (র‍্যাঙ্ক) ট্র্যাক করে
 
-        public:
-            // nটি উপাদান দিয়ে DSU শুরু করা
-            DSU(int n) {
-                parent.resize(n);
-                rank.resize(n, 0); // সব র‍্যাঙ্ক শুরুতে ০
-                for (int i = 0; i < n; ++i) {
-                    parent[i] = i; // প্রতিটি উপাদান নিজেই তার প্যারেন্ট
-                }
-            }
+public:
+    // nটি উপাদান দিয়ে DSU শুরু করা
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0); // সব র‍্যাঙ্ক শুরুতে ০
+        for (int i = 0; i < n; ++i) {
+            parent[i] = i; // প্রতিটি উপাদান নিজেই তার প্যারেন্ট
+        }
+    }
 
-            // Path Compression সহ রুট খুঁজে বের করা
-            int find(int x) {
-                if (parent[x] != x) {
-                    parent[x] = find(parent[x]); // Path Compression
-                }
-                return parent[x];
-            }
+    // Path Compression সহ রুট খুঁজে বের করা
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]); // Path Compression
+        }
+        return parent[x];
+    }
 
-            // Union by Rank সহ সেট এক করা
-            void unionSets(int x, int y) {
-                int rootX = find(x);
-                int rootY = find(y);
-                if (rootX == rootY) return;
-                if (rank[rootX] > rank[rootY]) {
-                    parent[rootY] = rootX;
-                } else if (rank[rootX] < rank[rootY]) {
-                    parent[rootX] = rootY;
-                } else {
-                    parent[rootY] = rootX;
-                    rank[rootX]++;
-                }
-            }
-        };
+    // Union by Rank সহ সেট এক করা
+    void unionSets(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) return;
+        if (rank[rootX] > rank[rootY]) {
+            parent[rootY] = rootX;
+        } else if (rank[rootX] < rank[rootY]) {
+            parent[rootX] = rootY;
+        } else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+    }
+};
 
-        // উদাহরণ ব্যবহার
-        #include <iostream>
+// উদাহরণ ব্যবহার
+#include <iostream>
 
-        int main() {
-            DSU dsu(5); // ৫টি উপাদান দিয়ে DSU তৈরি (০, ১, ২, ৩, ৪)
-            dsu.unionSets(0, 1); // ০ এবং ১ এক করো
-            dsu.unionSets(2, 3); // ২ এবং ৩ এক করো
-            dsu.unionSets(1, 4); // ১ এবং ৪ এক করো
-            std::cout << "০ এর রুট: " << dsu.find(0) << std::endl;
-            std::cout << "২ এর রুট: " << dsu.find(2) << std::endl;
-            return 0;
-        }`}
-        </code>
+int main() {
+    DSU dsu(5); // ৫টি উপাদান দিয়ে DSU তৈরি (০, ১, ২, ৩, ৪)
+    dsu.unionSets(0, 1); // ০ এবং ১ এক করো
+    dsu.unionSets(2, 3); // ২ এবং ৩ এক করো
+    dsu.unionSets(1, 4); // ১ এবং ৪ এক করো
+    std::cout << "০ এর রুট: " << dsu.find(0) << std::endl;
+    std::cout << "২ এর রুট: " << dsu.find(2) << std::endl;
+    return 0;
+}`}</code>
       </pre>
       <p className="mb-4 text-justify">
-        এই উদাহরণে আমরা ৫টি উপাদান নিয়ে DSU তৈরি করেছি এবং ইউনিয়ন করে সেট তৈরি করেছি: <code>[0, 1, 4]</code> এবং <code>[2, 3]</code>। <code>find</code> কলগুলো সেটের রুট দেখায়, যা DSU এর গ্রুপ ট্র্যাকিং ক্ষমতা দেখায়।
+        এই উদাহরণে আমরা ৫টি উপাদান নিয়ে DSU তৈরি করেছি এবং ইউনিয়ন করে সেট তৈরি করেছি: <code className="bg-gray-100 px-1 rounded">[0, 1, 4]</code> এবং <code className="bg-gray-100 px-1 rounded">[2, 3]</code>। <code className="bg-gray-100 px-1 rounded">find</code> কলগুলো সেটের রুট দেখায়, যা DSU এর গ্রুপ ট্র্যাকিং ক্ষমতা দেখায়।
       </p>
 
       <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">DSU কোথায় ব্যবহৃত হয়? বাস্তব অ্যাপ্লিকেশন</h2>
@@ -1068,7 +997,7 @@ export const blogsData = [
         DSU এর দক্ষতা অপটিমাইজেশনের উপর নির্ভর করে:
       </p>
       <ul className="list-disc pl-6 mb-4">
-        <li><strong>অপটিমাইজেশন ছাড়া</strong>: <code>Find</code> এবং <code>Union</code> সবচেয়ে খারাপ ক্ষেত্রে O(n) সময় নিতে পারে, যেখানে n হলো উপাদানের সংখ্যা।</li>
+        <li><strong>অপটিমাইজেশন ছাড়া</strong>: <code className="bg-gray-100 px-1 rounded">Find</code> এবং <code className="bg-gray-100 px-1 rounded">Union</code> সবচেয়ে খারাপ ক্ষেত্রে O(n) সময় নিতে পারে, যেখানে n হলো উপাদানের সংখ্যা।</li>
         <li><strong>Union by Rank সহ</strong>: গাছের উচ্চতা O(log n) হয়।</li>
         <li><strong>Path Compression + Union by Rank</strong>: প্রতি অপারেশনের গড় সময় O(α(n)), যেখানে α(n) ইনভার্স অ্যাকারম্যান ফাংশন—বাস্তবে প্রায় ধ্রুব।</li>
       </ul>
@@ -1078,41 +1007,32 @@ export const blogsData = [
 
       <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">উপসংহার</h2>
       <p className="mb-4 text-justify">
-        ডিসজয়েন্ট সেট ইউনিয়ন (ইউনিয়ন-ফাইন্ড) একটি আকর্ষণীয় এবং শক্তিশালী ডেটা স্ট্রাকচার যা গ্রুপিং এবং সংযোগের জটিল সমস্যা সহজ করে। এর মূল অপারেশন—<code>Find</code> এবং <code>Union</code>—এবং Path Compression ও Union by Rank এর মতো অপটিমাইজেশন শিখে তুমি সাইকেল ধরা বা মিনিমাম স্প্যানিং ট্রির মতো সমস্যা সহজেই সমাধান করতে পারবে। সোশ্যাল নেটওয়ার্ক হোক বা গ্রাফ বিশ্লেষণ, DSU একটি দরকারি টুল। উপরের কোড চালিয়ে এবং পরীক্ষা করে DSU কীভাবে কাজ করে তা নিজে দেখে নাও!
+        ডিসজয়েন্ট সেট ইউনিয়ন (ইউনিয়ন-ফাইন্ড) একটি আকর্ষণীয় এবং শক্তিশালী ডেটা স্ট্রাকচার যা গ্রুপিং এবং সংযোগের জটিল সমস্যা সহজ করে। এর মূল অপারেশন—<code className="bg-gray-100 px-1 rounded">Find</code> এবং <code className="bg-gray-100 px-1 rounded">Union</code>—এবং Path Compression ও Union by Rank এর মতো অপটিমাইজেশন শিখে তুমি সাইকেল ধরা বা মিনিমাম স্প্যানিং ট্রির মতো সমস্যা সহজেই সমাধান করতে পারবে। সোশ্যাল নেটওয়ার্ক হোক বা গ্রাফ বিশ্লেষণ, DSU একটি দরকারি টুল। উপরের কোড চালিয়ে এবং পরীক্ষা করে DSU কীভাবে কাজ করে তা নিজে দেখে নাও!
       </p>
 
-      <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">অনুপ্রেরণার উৎস:</h2>
-      <p className="mb-4">
+      <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+        <span className="font-semibold text-gray-700">আরও পড়ুন:</span>{" "}
         <a
-          key="1"
           href="https://cp-algorithms.com/data_structures/disjoint_set_union.html"
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+          className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
         >
-          [CP Algorithms: ডিসজয়েন্ট সেট ইউনিয়ন]
+          CP-Algorithms: Disjoint Set Union
         </a>
-      </p>
-
-      <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">ক্যাটাগরি/ট্যাগ:</h2>
-      <ul className="flex flex-wrap gap-2 text-sm text-gray-500 mb-4">
-        <li>[ডেটা স্ট্রাকচার]</li>
-        <li>[অ্যালগরিদম]</li>
-        <li>[ইউনিয়ন-ফাইন্ড]</li>
-        <li>[গ্রাফ তত্ত্ব]</li>
-      </ul>
+      </div>
     </div>
   ),
   },
   {
-  "id": 6,
-  "title": "Introduction to Scratch Programming: Unlocking Creativity Through Code",
-  "date": "May 20, 2025",
-  "description": "Discover Scratch, MIT's visual programming platform, and learn how it empowers beginners to create games, animations, and stories while mastering fundamental programming concepts.",
-  "readTime": "12 min read",
-  "author": "Amit Kumar Ghosh",
-  "tags": ["Scratch", "Programming", "Education", "Kids", "Coding", "Game Development", "Computer Science"],
-  "content": (
+  id: 6,
+  title: "Introduction to Scratch Programming: Unlocking Creativity Through Code",
+  date: "May 20, 2025",
+  description: "Discover Scratch, MIT's visual programming platform, and learn how it empowers beginners to create games, animations, and stories while mastering fundamental programming concepts.",
+  readTime: "12 min read",
+  author: "Amit Kumar Ghosh",
+  tags: ["Scratch", "Programming", "Education", "Kids", "Coding", "Game Development", "Computer Science"],
+  content: (
   <>
     <div className="mb-8">
       <p className="mb-4 text-justify">
@@ -1224,31 +1144,17 @@ export const blogsData = [
         Scratch transforms coding into a creative adventure. By mastering block-based programming, learners gain logical thinking, problem-solving skills, and the confidence to tackle more advanced languages. Ready to ignite imaginations? Dive into Scratch and watch coding curiosity flourish.
       </p>
 
-      <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-        Start Building:
+      <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+        <span className="font-semibold text-gray-700">Get started:</span>{" "}
         <a
-          key="1"
           href="https://scratch.mit.edu/about"
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+          className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
         >
-          [Scratch MIT]
+          Scratch by MIT
         </a>
-      </h2>
-
-      <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-        Categories/Tags:
-      </h2>
-      <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
-        <li>[Scratch]</li>
-        <li>[Programming]</li>
-        <li>[Education]</li>
-        <li>[Kids]</li>
-        <li>[Coding]</li>
-        <li>[Game Development]</li>
-        <li>[Computer Science]</li>
-      </ul>
+      </div>
     </div>
   </>
 )
@@ -2001,32 +1907,17 @@ SELECT indexrelname,
             always announces itself.
           </p>
 
-          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-            Further Reading:
+          <div className="mt-10 pt-4 border-t border-gray-200 text-sm text-gray-600">
+            <span className="font-semibold text-gray-700">Further reading:</span>{" "}
             <a
-              key="1"
               href="https://www.postgresql.org/docs/current/indexes-types.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-5 sm:ml-2 mt-1 sm:mt-0 px-2 py-1 font-medium text-red-600 hover:text-red-800 hover:bg-blue-100 rounded transition-colors"
+              className="text-blue-600 hover:text-blue-800 underline underline-offset-2"
             >
-              [Link]
+              PostgreSQL docs: Index Types
             </a>
-          </h2>
-
-          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
-            Categories/Tags:
-          </h2>
-          <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
-            <li>[Database]</li>
-            <li>[PostgreSQL]</li>
-            <li>[Indexing]</li>
-            <li>[B-Tree]</li>
-            <li>[GIN]</li>
-            <li>[GiST]</li>
-            <li>[Performance]</li>
-            <li>[Backend]</li>
-          </ul>
+          </div>
         </div>
       </>
     ),
@@ -2867,7 +2758,7 @@ hermes config show    # double-check provider, base_url and model`}</code>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">One GPU full, the other empty</td>
-                  <td className="border border-gray-200 px-4 py-2">Split flags missing → check <code>--split-mode layer --tensor-split 1,1</code></td>
+                  <td className="border border-gray-200 px-4 py-2">Split flags missing → check <code className="bg-gray-100 px-1 rounded">--split-mode layer --tensor-split 1,1</code></td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">401 Unauthorized</td>
@@ -2875,15 +2766,15 @@ hermes config show    # double-check provider, base_url and model`}</code>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">502 / 530 from the tunnel URL</td>
-                  <td className="border border-gray-200 px-4 py-2">Server crashed or session ended → read <code>/tmp/llama.log</code>, rerun</td>
+                  <td className="border border-gray-200 px-4 py-2">Server crashed or session ended → read <code className="bg-gray-100 px-1 rounded">/tmp/llama.log</code>, rerun</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Agent prints tool calls as text</td>
-                  <td className="border border-gray-200 px-4 py-2">Server started without <code>--jinja</code> → restart with it</td>
+                  <td className="border border-gray-200 px-4 py-2">Server started without <code className="bg-gray-100 px-1 rounded">--jinja</code> → restart with it</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Hermes ignores your endpoint</td>
-                  <td className="border border-gray-200 px-4 py-2">Another provider still configured → run <code>hermes config show</code> and confirm <code>provider: custom</code></td>
+                  <td className="border border-gray-200 px-4 py-2">Another provider still configured → run <code className="bg-gray-100 px-1 rounded">hermes config show</code> and confirm <code className="bg-gray-100 px-1 rounded">provider: custom</code></td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Long pause before every reply</td>
@@ -2938,16 +2829,6 @@ hermes config show    # double-check provider, base_url and model`}</code>
             Try it, break it, and tell me what you built with it.
           </p>
 
-          <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
-            <li>[AI]</li>
-            <li>[LLM]</li>
-            <li>[Qwen]</li>
-            <li>[Kaggle]</li>
-            <li>[llama.cpp]</li>
-            <li>[Hermes Agent]</li>
-            <li>[Self-Hosting]</li>
-            <li>[Agents]</li>
-          </ul>
         </div>
       </>
     ),
