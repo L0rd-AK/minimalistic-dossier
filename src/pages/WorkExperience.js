@@ -6,6 +6,8 @@ function WorkExperience() {
   const experiences = [
     {
       company: "CSL Software Resources Ltd.",
+      // Demo of what I shipped here; the company name links to it in a new tab.
+      videoUrl: "https://youtu.be/axmDJGTwOOM",
       employmentType: "Full-time",
       totalPeriod: "Feb 2026 - Present",
       roles: [
@@ -55,7 +57,21 @@ function WorkExperience() {
               {/* Company header */}
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 mb-4">
                 <div>
-                  <h2 className="font-bold text-gray-900">{experience.company}</h2>
+                  <h2 className="font-bold text-gray-900">
+                    {experience.videoUrl ? (
+                      <a
+                        href={experience.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Watch what I shipped here (opens YouTube in a new tab)"
+                        className="hover:underline underline-offset-2"
+                      >
+                        {experience.company}
+                      </a>
+                    ) : (
+                      experience.company
+                    )}
+                  </h2>
                   <p className="text-sm text-gray-600">
                     {experience.employmentType} · {experience.roles.length} roles
                   </p>

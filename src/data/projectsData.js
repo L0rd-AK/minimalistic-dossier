@@ -10,7 +10,7 @@ export const projectsData = [
   {
     title: "IELTS Pro – IELTS Practice Web App",
     links: [
-      { url: "https://www.youtube.com/watch?si=y54QOC7Tn_GVVhXH&v=940Ub5VwgxI&feature=youtu.be", label: "Video" },
+      { url: "https://www.youtube.com/watch?v=940Ub5VwgxI", label: "Video" },
       { url: "https://ielts-pro.vercel.app", label: "Live" },
       { url: "https://github.com/L0rd-AK/IELTS_Pro", label: "Repo" },
     ],
@@ -21,7 +21,7 @@ export const projectsData = [
   {
     title: "Full-stack Wellness Tracker Next.js-app",
     links: [
-      { url: "https://vital-track-eight.vercel.app", label: "Video" },
+      { url: "https://www.youtube.com/watch?v=0cLhyXL8gFE", label: "Video" },
       { url: "https://vital-track-eight.vercel.app", label: "Live" },
       { url: "https://github.com/L0rd-AK/Vital-Track", label: "Repo" },
     ],
