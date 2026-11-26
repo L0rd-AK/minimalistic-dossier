@@ -2030,7 +2030,929 @@ SELECT indexrelname,
         </div>
       </>
     ),
+  },
+  {
+    id: 10,
+    title: "Run Qwen3.8-27B Free on Kaggle and Drive It From Your Laptop With Hermes Agent",
+    date: "November 26, 2026",
+    description:
+      "A complete, step-by-step guide to hosting Qwen3.8-27B on Kaggle's free dual-T4 GPUs with llama.cpp, exposing it through a Cloudflare tunnel, and plugging it into Hermes Agent running on your own machine.",
+    readTime: "16 min read",
+    author: "Amit Kumar Ghosh",
+    tags: [
+      "AI",
+      "LLM",
+      "Qwen",
+      "Kaggle",
+      "llama.cpp",
+      "Hermes Agent",
+      "Self-Hosting",
+      "Agents",
+    ],
+    content: (
+      <>
+        <div className="mb-8">
+          <p className="mb-4 text-justify">
+            Qwen3.8-27B is one of the best open models you can actually run
+            yourself: a dense 27B model built for multi-step, agentic work, with
+            a huge context window and tool calling. The catch is hardware. At
+            4-bit it still needs around 18 GB of VRAM before you give it any
+            room to think — more than most laptops have. But Kaggle hands every
+            verified account two NVIDIA T4 GPUs for free, and two T4s together
+            give you about 30 GB. That is enough.
+          </p>
+          <p className="mb-4 text-justify">
+            In this post we&apos;ll put the model on Kaggle, open a secure
+            tunnel to it, and connect it to{" "}
+            <strong>Hermes Agent</strong> (Nous Research&apos;s open-source
+            agent) running on your own laptop. The model does the thinking in
+            the cloud; the agent does the work on your machine. Every step is
+            here, with the exact commands.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            The Big Picture
+          </h2>
+          <p className="mb-4 text-justify">
+            Three pieces talk to each other. On Kaggle,{" "}
+            <code className="bg-gray-100 px-1 rounded">llama-server</code>{" "}
+            (from llama.cpp) loads the model across both GPUs and speaks the
+            OpenAI API. A Cloudflare quick tunnel gives that server a public
+            HTTPS address without opening any ports. On your laptop, Hermes
+            Agent sends its requests to that address as if it were any other
+            OpenAI-compatible provider.
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 760 305"
+              className="w-full max-w-3xl"
+              role="img"
+              aria-label="Architecture: Hermes Agent on your laptop sends requests through a Cloudflare quick tunnel to cloudflared inside a Kaggle notebook, which forwards them to llama-server running Qwen3.8-27B split across two T4 GPUs. Responses stream back the same way."
+            >
+              <defs>
+                <marker id="hk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#64748b" />
+                </marker>
+              </defs>
+
+              <rect x="20" y="40" width="180" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" strokeWidth="1.5" />
+              <text x="110" y="66" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1e3a8a">Your laptop</text>
+              <rect x="35" y="98" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+              <text x="110" y="120" textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="600" fill="#1e3a8a">Hermes Agent</text>
+              <text x="110" y="172" textAnchor="middle" fontSize="11" fill="#475569">tools run here:</text>
+              <text x="110" y="190" textAnchor="middle" fontSize="11" fill="#475569">terminal · files · web</text>
+              <text x="110" y="208" textAnchor="middle" fontSize="11" fill="#475569">memory · skills</text>
+
+              <line x1="185" y1="112" x2="278" y2="112" stroke="#64748b" strokeWidth="1.3" markerEnd="url(#hk-arrow)" />
+              <line x1="280" y1="130" x2="187" y2="130" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" markerEnd="url(#hk-arrow)" />
+              <text x="240" y="104" textAnchor="middle" fontSize="10" fill="#64748b">request</text>
+              <text x="240" y="146" textAnchor="middle" fontSize="10" fill="#64748b">stream</text>
+
+              <rect x="280" y="90" width="180" height="60" rx="10" fill="#fff7ed" stroke="#ea580c" strokeWidth="1.5" />
+              <text x="370" y="113" textAnchor="middle" fontSize="13" fontWeight="600" fill="#9a3412">Cloudflare tunnel</text>
+              <text x="370" y="132" textAnchor="middle" fontSize="10" fill="#9a3412">https://….trycloudflare.com</text>
+
+              <line x1="460" y1="112" x2="558" y2="112" stroke="#64748b" strokeWidth="1.3" markerEnd="url(#hk-arrow)" />
+              <line x1="560" y1="130" x2="462" y2="130" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" markerEnd="url(#hk-arrow)" />
+              <text x="500" y="104" textAnchor="middle" fontSize="10" fill="#64748b">HTTPS</text>
+              <text x="500" y="146" textAnchor="middle" fontSize="10" fill="#64748b">tokens</text>
+
+              <rect x="540" y="20" width="200" height="255" rx="10" fill="#f0fdf4" stroke="#16a34a" strokeWidth="1.5" />
+              <text x="640" y="44" textAnchor="middle" fontSize="14" fontWeight="600" fill="#14532d">Kaggle notebook</text>
+              <text x="640" y="62" textAnchor="middle" fontSize="10" fill="#166534">free · 2 × T4 · 12 h session</text>
+
+              <rect x="560" y="98" width="160" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="640" y="120" textAnchor="middle" dominantBaseline="central" fontSize="13" fill="#14532d">cloudflared</text>
+              <line x1="640" y1="142" x2="640" y2="158" stroke="#64748b" strokeWidth="1.2" markerEnd="url(#hk-arrow)" />
+
+              <rect x="560" y="160" width="160" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="640" y="177" textAnchor="middle" fontSize="12" fontWeight="600" fill="#14532d">llama-server :8080</text>
+              <text x="640" y="194" textAnchor="middle" fontSize="10" fill="#166534">Qwen3.8-27B · Q4_K_M</text>
+              <line x1="615" y1="204" x2="600" y2="214" stroke="#64748b" strokeWidth="1.2" markerEnd="url(#hk-arrow)" />
+              <line x1="665" y1="204" x2="680" y2="214" stroke="#64748b" strokeWidth="1.2" markerEnd="url(#hk-arrow)" />
+
+              <rect x="560" y="216" width="76" height="44" rx="6" fill="#ffffff" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="598" y="233" textAnchor="middle" fontSize="12" fontWeight="600" fill="#14532d">T4 #0</text>
+              <text x="598" y="250" textAnchor="middle" fontSize="10" fill="#166534">first half</text>
+              <rect x="644" y="216" width="76" height="44" rx="6" fill="#ffffff" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="682" y="233" textAnchor="middle" fontSize="12" fontWeight="600" fill="#14532d">T4 #1</text>
+              <text x="682" y="250" textAnchor="middle" fontSize="10" fill="#166534">second half</text>
+
+              <text x="380" y="298" textAnchor="middle" fontSize="12" fill="#64748b">The model thinks on Kaggle. The agent acts on your machine.</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Keep that last line in mind: Hermes&apos;s tools — running shell
+            commands, editing files — execute on <em>your</em> laptop. Kaggle
+            only ever sees text going in and tokens coming out.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            What You Need
+          </h2>
+          <ul className="list-disc list-inside mb-4 space-y-1">
+            <li>
+              A Kaggle account with a <strong>verified phone number</strong>{" "}
+              (GPUs and internet access are locked until you verify).
+            </li>
+            <li>
+              A laptop running Linux, macOS, or Windows with WSL2 for Hermes
+              Agent.
+            </li>
+            <li>About 30–40 minutes for the first run. Later runs are faster.</li>
+            <li>No credit card, no cloud account, no local GPU.</li>
+          </ul>
+
+          <p className="mb-4 text-justify">Here is the whole route at a glance:</p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 730 215"
+              className="w-full max-w-3xl"
+              role="img"
+              aria-label="Eight steps in a snake layout. On Kaggle: 1 Kaggle setup, 2 build llama.cpp, 3 download GGUF, 4 start llama-server, 5 open tunnel. On your laptop: 6 test with curl, 7 install Hermes, 8 connect and chat."
+            >
+              <defs>
+                <marker id="rm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8" />
+                </marker>
+              </defs>
+
+              <rect x="15" y="20" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="95" y="42" textAnchor="middle" fontSize="13" fontWeight="600" fill="#14532d">1 · Kaggle setup</text>
+              <text x="95" y="62" textAnchor="middle" fontSize="10" fill="#166534">T4 x2 · internet · secret</text>
+
+              <rect x="195" y="20" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="275" y="42" textAnchor="middle" fontSize="13" fontWeight="600" fill="#14532d">2 · Build llama.cpp</text>
+              <text x="275" y="62" textAnchor="middle" fontSize="10" fill="#166534">CUDA for sm_75</text>
+
+              <rect x="375" y="20" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="455" y="42" textAnchor="middle" fontSize="13" fontWeight="600" fill="#14532d">3 · Download GGUF</text>
+              <text x="455" y="62" textAnchor="middle" fontSize="10" fill="#166534">Q4_K_M · 17.8 GB</text>
+
+              <rect x="555" y="20" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="635" y="42" textAnchor="middle" fontSize="13" fontWeight="600" fill="#14532d">4 · Start server</text>
+              <text x="635" y="62" textAnchor="middle" fontSize="10" fill="#166534">both GPUs · 64K ctx</text>
+
+              <rect x="555" y="115" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="635" y="137" textAnchor="middle" fontSize="13" fontWeight="600" fill="#14532d">5 · Open tunnel</text>
+              <text x="635" y="157" textAnchor="middle" fontSize="10" fill="#166534">cloudflared</text>
+
+              <rect x="375" y="115" width="160" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+              <text x="455" y="137" textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e3a8a">6 · Test with curl</text>
+              <text x="455" y="157" textAnchor="middle" fontSize="10" fill="#1e40af">from your laptop</text>
+
+              <rect x="195" y="115" width="160" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+              <text x="275" y="137" textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e3a8a">7 · Install Hermes</text>
+              <text x="275" y="157" textAnchor="middle" fontSize="10" fill="#1e40af">one-line installer</text>
+
+              <rect x="15" y="115" width="160" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+              <text x="95" y="137" textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e3a8a">8 · Connect &amp; chat</text>
+              <text x="95" y="157" textAnchor="middle" fontSize="10" fill="#1e40af">custom endpoint</text>
+
+              <line x1="175" y1="49" x2="193" y2="49" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="355" y1="49" x2="373" y2="49" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="535" y1="49" x2="553" y2="49" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="635" y1="78" x2="635" y2="113" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="555" y1="144" x2="537" y2="144" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="375" y1="144" x2="357" y2="144" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+              <line x1="195" y1="144" x2="177" y2="144" stroke="#94a3b8" strokeWidth="1.3" markerEnd="url(#rm-arrow)" />
+
+              <rect x="230" y="196" width="12" height="12" rx="2" fill="#dcfce7" stroke="#16a34a" strokeWidth="1" />
+              <text x="248" y="206" fontSize="11" fill="#475569">on Kaggle</text>
+              <rect x="350" y="196" width="12" height="12" rx="2" fill="#dbeafe" stroke="#2563eb" strokeWidth="1" />
+              <text x="368" y="206" fontSize="11" fill="#475569">on your laptop</text>
+            </svg>
+          </div>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 1: Set Up the Kaggle Notebook
+          </h2>
+          <p className="mb-4 text-justify">
+            Go to Kaggle → <strong>Code</strong> → <strong>New Notebook</strong>.
+            In the right-hand panel, under <strong>Session options</strong>:
+          </p>
+          <ol className="list-decimal list-inside mb-4 space-y-1">
+            <li>
+              Set <strong>Accelerator</strong> to <strong>GPU T4 x2</strong>.
+              Not the single-GPU option — we need both cards.
+            </li>
+            <li>
+              Turn <strong>Internet</strong> on. We need it to download the
+              model and to reach Cloudflare.
+            </li>
+            <li>
+              Open <strong>Add-ons → Secrets</strong> and add a secret named{" "}
+              <code className="bg-gray-100 px-1 rounded">LLAMA_API_KEY</code>.
+              This is the password for your server, so make it long and random.
+              Generate one on your laptop:
+            </li>
+          </ol>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`python -c "import secrets; print(secrets.token_urlsafe(32))"`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            Keep that key somewhere safe — you&apos;ll paste it into Hermes
+            later. Without it, anyone who guesses your tunnel URL could use your
+            GPUs. Remember to tick the checkbox that attaches the secret to this
+            notebook.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 2: Confirm You Have Two GPUs
+          </h2>
+          <p className="mb-4 text-justify">
+            Every step from here is a notebook cell. Run this first:
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`!nvidia-smi --query-gpu=index,name,memory.total --format=csv`}</code>
+          </pre>
+
+          <div className="my-6 rounded-lg overflow-hidden border border-gray-700 shadow-sm">
+            <div className="bg-gray-800 px-3 py-2 flex items-center gap-2 text-xs text-gray-300">
+              <span className="h-3 w-3 rounded-full bg-red-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-yellow-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-green-400" aria-hidden="true"></span>
+              <span className="ml-2">cell output</span>
+            </div>
+            <pre className="bg-gray-900 text-green-300 p-4 overflow-x-auto text-sm"><code>{`index, name, memory.total [MiB]
+0, Tesla T4, 15360 MiB
+1, Tesla T4, 15360 MiB`}</code></pre>
+          </div>
+
+          <p className="mb-4 text-justify">
+            If you see only one line, the accelerator is set to a single GPU.
+            Change it and restart the session before going further.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 3: Pick the Right Quantization
+          </h2>
+          <p className="mb-4 text-justify">
+            The full-precision model is about 54 GB — far too big. We use a GGUF
+            file, which stores weights at reduced precision. The trick is
+            choosing a size that fits in the VRAM <em>and</em> leaves room for
+            the KV cache (the model&apos;s working memory for your
+            conversation). Hermes Agent needs at least a 64K-token context
+            window, so that headroom matters.
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 330"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Horizontal bar chart of Qwen3.8-27B GGUF file sizes. Q3_K_M about 14.3 GB, IQ4_XS about 15.6 GB, Q4_K_M 17.8 GB (recommended), Q5_K_M about 20.8 GB, Q6_K about 24.0 GB, Q8_0 about 31.1 GB. A dashed line marks a 25 GB weight budget and a solid line marks 30 GB total VRAM on two T4s."
+            >
+              <text x="20" y="18" fontSize="13" fontWeight="600" fill="#0b0b0b">GGUF file size vs. the 2 × T4 budget</text>
+
+              <line x1="120" y1="46" x2="120" y2="280" stroke="#c3c2b7" strokeWidth="1" />
+              <line x1="274.3" y1="46" x2="274.3" y2="280" stroke="#e1e0d9" strokeWidth="1" />
+              <line x1="428.6" y1="46" x2="428.6" y2="280" stroke="#e1e0d9" strokeWidth="1" />
+              <line x1="505.7" y1="44" x2="505.7" y2="280" stroke="#898781" strokeWidth="1.2" strokeDasharray="5 4" />
+              <line x1="582.9" y1="44" x2="582.9" y2="280" stroke="#52514e" strokeWidth="1.5" />
+              <text x="501" y="38" textAnchor="end" fontSize="11" fill="#52514e">weight budget ≈ 25 GB</text>
+              <text x="587" y="38" fontSize="11" fill="#52514e">2 × T4 = 30 GB</text>
+
+              <text x="110" y="63" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">Q3_K_M</text>
+              <path d="M120 50 h216.6 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#86b6ef"><title>Q3_K_M ≈ 14.3 GB (estimated)</title></path>
+              <text x="346.6" y="63" dominantBaseline="central" fontSize="12" fill="#52514e" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">≈14.3 GB</text>
+
+              <text x="110" y="103" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">IQ4_XS</text>
+              <path d="M120 90 h236.7 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#86b6ef"><title>IQ4_XS ≈ 15.6 GB (estimated)</title></path>
+              <text x="366.7" y="103" dominantBaseline="central" fontSize="12" fill="#52514e" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">≈15.6 GB</text>
+
+              <text x="110" y="143" textAnchor="end" dominantBaseline="central" fontSize="12" fontWeight="600" fill="#0b0b0b">Q4_K_M</text>
+              <path d="M120 130 h270.6 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#2a78d6"><title>Q4_K_M 17.8 GB (actual file size) — recommended</title></path>
+              <text x="400.6" y="143" dominantBaseline="central" fontSize="12" fontWeight="600" fill="#0b0b0b" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">17.8 GB · my pick</text>
+
+              <text x="110" y="183" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">Q5_K_M</text>
+              <path d="M120 170 h316.9 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#86b6ef"><title>Q5_K_M ≈ 20.8 GB (estimated)</title></path>
+              <text x="446.9" y="183" dominantBaseline="central" fontSize="12" fill="#52514e" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">≈20.8 GB</text>
+
+              <text x="110" y="223" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">Q6_K</text>
+              <path d="M120 210 h366.3 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#86b6ef"><title>Q6_K ≈ 24.0 GB (estimated) — very tight</title></path>
+              <text x="496.3" y="223" dominantBaseline="central" fontSize="12" fill="#52514e" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">≈24.0 GB · tight</text>
+
+              <text x="110" y="263" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">Q8_0</text>
+              <path d="M120 250 h475.8 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 H120 Z" fill="#86b6ef"><title>Q8_0 ≈ 31.1 GB (estimated) — does not fit</title></path>
+              <text x="605.8" y="263" dominantBaseline="central" fontSize="12" fill="#52514e" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">≈31.1 GB</text>
+
+              <text x="120" y="296" textAnchor="middle" fontSize="11" fill="#898781">0</text>
+              <text x="274.3" y="296" textAnchor="middle" fontSize="11" fill="#898781">10 GB</text>
+              <text x="428.6" y="296" textAnchor="middle" fontSize="11" fill="#898781">20 GB</text>
+              <text x="582.9" y="296" textAnchor="middle" fontSize="11" fill="#898781">30 GB</text>
+
+              <text x="20" y="322" fontSize="10" fill="#898781">Q4_K_M is the listed size of bartowski&apos;s upload; the others are estimated from bits-per-weight. Check the repo for exact sizes.</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            <strong>Q4_K_M</strong> is the sweet spot: quality is close to the
+            original for everyday and agentic work, and it leaves plenty of room
+            for a 64K context. Q5_K_M also fits if you want a bit more quality
+            and can live with a little less speed. Q6_K technically fits but
+            leaves almost no headroom, and Q8_0 simply doesn&apos;t fit.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 4: Build llama.cpp With CUDA
+          </h2>
+          <p className="mb-4 text-justify">
+            We build llama.cpp from source so we get the newest model support
+            and CUDA kernels compiled for the T4 (compute capability 7.5, which
+            is <code className="bg-gray-100 px-1 rounded">sm_75</code>). We only
+            build the server binary, which keeps compile time down. This cell
+            takes several minutes — grab a coffee.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`%%bash
+cd /tmp
+git clone --depth 1 https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF
+cmake --build build --config Release -j 4 --target llama-server
+ls -lh build/bin/llama-server`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            Why <code className="bg-gray-100 px-1 rounded">/tmp</code> and not{" "}
+            <code className="bg-gray-100 px-1 rounded">/kaggle/working</code>?
+            The working directory has a small size cap because Kaggle saves it
+            as notebook output. An 18 GB model would blow straight through it.
+            Nothing here needs to be saved.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 5: Download the Model
+          </h2>
+          <p className="mb-4 text-justify">
+            The <code className="bg-gray-100 px-1 rounded">huggingface_hub</code>{" "}
+            library is already installed on Kaggle. The repository is public, so
+            no Hugging Face token is needed.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`from huggingface_hub import hf_hub_download
+
+MODEL_PATH = hf_hub_download(
+    repo_id="bartowski/Qwen3.8-27B-GGUF",
+    filename="Qwen3.8-27B-Q4_K_M.gguf",
+    local_dir="/tmp/models",
+)
+print(MODEL_PATH)`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            Kaggle&apos;s network is fast, but this is still almost 18 GB, so
+            expect a few minutes. If you prefer a different uploader (Unsloth
+            publishes its own quants too), change{" "}
+            <code className="bg-gray-100 px-1 rounded">repo_id</code> and{" "}
+            <code className="bg-gray-100 px-1 rounded">filename</code> to match
+            the file list on that repo.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 6: Start the Server Across Both GPUs
+          </h2>
+          <p className="mb-4 text-justify">
+            This is the most important cell. We start{" "}
+            <code className="bg-gray-100 px-1 rounded">llama-server</code> as a
+            background process so the notebook stays usable, and send its logs
+            to a file.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`import subprocess
+from kaggle_secrets import UserSecretsClient
+
+API_KEY = UserSecretsClient().get_secret("LLAMA_API_KEY")
+
+server = subprocess.Popen(
+    [
+        "/tmp/llama.cpp/build/bin/llama-server",
+        "-m", MODEL_PATH,
+        "--alias", "qwen3.8-27b",
+        "--n-gpu-layers", "99",        # put every layer on the GPUs
+        "--split-mode", "layer",       # first half on GPU 0, second half on GPU 1
+        "--tensor-split", "1,1",       # split evenly
+        "-c", "65536",                 # 64K context (Hermes needs at least this)
+        "--flash-attn", "on",
+        "--cache-type-k", "q8_0",      # 8-bit KV cache: half the memory
+        "--cache-type-v", "q8_0",
+        "--jinja",                     # use the model's chat template (tool calls!)
+        "--host", "0.0.0.0",
+        "--port", "8080",
+        "--api-key", API_KEY,
+    ],
+    stdout=open("/tmp/llama.log", "w"),
+    stderr=subprocess.STDOUT,
+)`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">What each important flag does:</p>
+          <ul className="list-disc list-inside mb-4 space-y-1">
+            <li>
+              <code className="bg-gray-100 px-1 rounded">--n-gpu-layers 99</code>{" "}
+              — offload all layers. Any layer left on the CPU makes generation
+              crawl.
+            </li>
+            <li>
+              <code className="bg-gray-100 px-1 rounded">--split-mode layer</code>{" "}
+              +{" "}
+              <code className="bg-gray-100 px-1 rounded">--tensor-split 1,1</code>{" "}
+              — each GPU holds half of the layers. This is the simplest and most
+              reliable way to use two T4s.
+            </li>
+            <li>
+              <code className="bg-gray-100 px-1 rounded">--cache-type-k/v q8_0</code>{" "}
+              — stores the KV cache at 8 bits instead of 16, halving its size
+              with negligible quality loss. Needs flash attention, which is why
+              that flag is on.
+            </li>
+            <li>
+              <code className="bg-gray-100 px-1 rounded">--jinja</code> — the
+              one people forget. Without it, the server uses a generic template
+              and tool calls come back as plain text, which breaks the agent.
+            </li>
+            <li>
+              <code className="bg-gray-100 px-1 rounded">--api-key</code> — every
+              request must carry{" "}
+              <code className="bg-gray-100 px-1 rounded">Authorization: Bearer &lt;key&gt;</code>.
+            </li>
+          </ul>
+
+          <p className="mb-4 text-justify">
+            Here is roughly how memory lands on each card with these settings:
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 220"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Stacked bar chart of estimated VRAM use per T4 GPU out of 15 GB. Each GPU holds about 8.9 GB of weights, about 1.2 GB of KV cache, and about 0.8 GB of compute buffers, for roughly 10.9 GB used and 4 GB free."
+            >
+              <text x="20" y="18" fontSize="13" fontWeight="600" fill="#0b0b0b">Estimated VRAM per GPU (Q4_K_M, 64K context, q8_0 KV)</text>
+
+              <rect x="120" y="34" width="12" height="12" rx="2" fill="#2a78d6" />
+              <text x="138" y="44" fontSize="11" fill="#52514e">Weights</text>
+              <rect x="215" y="34" width="12" height="12" rx="2" fill="#eb6834" />
+              <text x="233" y="44" fontSize="11" fill="#52514e">KV cache</text>
+              <rect x="315" y="34" width="12" height="12" rx="2" fill="#1baf7a" />
+              <text x="333" y="44" fontSize="11" fill="#52514e">Compute buffers</text>
+
+              <line x1="120" y1="62" x2="120" y2="150" stroke="#c3c2b7" strokeWidth="1" />
+              <line x1="300" y1="62" x2="300" y2="150" stroke="#e1e0d9" strokeWidth="1" />
+              <line x1="480" y1="62" x2="480" y2="150" stroke="#e1e0d9" strokeWidth="1" />
+              <line x1="660" y1="58" x2="660" y2="150" stroke="#52514e" strokeWidth="1.5" />
+              <text x="656" y="56" textAnchor="end" fontSize="11" fill="#52514e">15 GB per T4</text>
+
+              <text x="110" y="85" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">T4 #0</text>
+              <rect x="120" y="70" width="318.4" height="30" fill="#2a78d6"><title>T4 #0 · weights ≈ 8.9 GB</title></rect>
+              <rect x="440.4" y="70" width="41.2" height="30" fill="#eb6834"><title>T4 #0 · KV cache ≈ 1.2 GB</title></rect>
+              <path d="M483.6 70 h22.8 a4 4 0 0 1 4 4 v22 a4 4 0 0 1 -4 4 h-22.8 Z" fill="#1baf7a"><title>T4 #0 · compute buffers ≈ 0.8 GB</title></path>
+              <text x="518" y="85" dominantBaseline="central" fontSize="12" fill="#0b0b0b">≈10.9 GB used</text>
+
+              <text x="110" y="128" textAnchor="end" dominantBaseline="central" fontSize="12" fill="#52514e">T4 #1</text>
+              <rect x="120" y="113" width="318.4" height="30" fill="#2a78d6"><title>T4 #1 · weights ≈ 8.9 GB</title></rect>
+              <rect x="440.4" y="113" width="41.2" height="30" fill="#eb6834"><title>T4 #1 · KV cache ≈ 1.2 GB</title></rect>
+              <path d="M483.6 113 h22.8 a4 4 0 0 1 4 4 v22 a4 4 0 0 1 -4 4 h-22.8 Z" fill="#1baf7a"><title>T4 #1 · compute buffers ≈ 0.8 GB</title></path>
+              <text x="518" y="128" dominantBaseline="central" fontSize="12" fill="#0b0b0b">≈10.9 GB used</text>
+
+              <text x="120" y="168" textAnchor="middle" fontSize="11" fill="#898781">0</text>
+              <text x="300" y="168" textAnchor="middle" fontSize="11" fill="#898781">5 GB</text>
+              <text x="480" y="168" textAnchor="middle" fontSize="11" fill="#898781">10 GB</text>
+              <text x="660" y="168" textAnchor="middle" fontSize="11" fill="#898781">15 GB</text>
+
+              <text x="20" y="200" fontSize="10" fill="#898781">Rough estimate. The real KV and buffer sizes depend on the model&apos;s attention layout — llama.log prints them for your run.</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Loading takes a minute or two. The server answers{" "}
+            <code className="bg-gray-100 px-1 rounded">/health</code> with HTTP
+            503 while it loads and 200 once it&apos;s ready, so we poll it:
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`import time, requests
+
+for _ in range(120):
+    if server.poll() is not None:
+        print(open("/tmp/llama.log").read()[-3000:])
+        raise RuntimeError("llama-server exited, see log above")
+    try:
+        r = requests.get("http://localhost:8080/health", timeout=2)
+        if r.status_code == 200:
+            print("ready:", r.json())
+            break
+    except requests.ConnectionError:
+        pass
+    time.sleep(5)
+
+!nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv`}</code>
+          </pre>
+
+          <div className="my-6 rounded-lg overflow-hidden border border-gray-700 shadow-sm">
+            <div className="bg-gray-800 px-3 py-2 flex items-center gap-2 text-xs text-gray-300">
+              <span className="h-3 w-3 rounded-full bg-red-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-yellow-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-green-400" aria-hidden="true"></span>
+              <span className="ml-2">cell output (your numbers will differ)</span>
+            </div>
+            <pre className="bg-gray-900 text-green-300 p-4 overflow-x-auto text-sm"><code>{`ready: {'status': 'ok'}
+index, memory.used [MiB], memory.total [MiB]
+0, ~11000 MiB, 15360 MiB
+1, ~11000 MiB, 15360 MiB`}</code></pre>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Both cards should show roughly equal usage. If one card is near
+            full and the other nearly empty, the split flags didn&apos;t apply —
+            check the command for typos.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 7: Open a Tunnel With cloudflared
+          </h2>
+          <p className="mb-4 text-justify">
+            The server is listening on port 8080 inside Kaggle, but nothing
+            outside can reach it. Cloudflare&apos;s <em>quick tunnel</em> fixes
+            that with zero setup: no account, no domain. cloudflared makes an{" "}
+            <em>outbound</em> connection to Cloudflare, and Cloudflare gives you
+            a random <code className="bg-gray-100 px-1 rounded">trycloudflare.com</code>{" "}
+            URL that forwards to your server.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`!wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /tmp/cloudflared
+!chmod +x /tmp/cloudflared
+
+import re
+
+tunnel = subprocess.Popen(
+    ["/tmp/cloudflared", "tunnel", "--url", "http://localhost:8080", "--no-autoupdate"],
+    stdout=open("/tmp/cloudflared.log", "w"),
+    stderr=subprocess.STDOUT,
+)
+
+PUBLIC_URL = None
+for _ in range(30):
+    m = re.search(r"https://[a-z0-9-]+\\.trycloudflare\\.com", open("/tmp/cloudflared.log").read())
+    if m:
+        PUBLIC_URL = m.group(0)
+        break
+    time.sleep(2)
+
+print("Base URL for Hermes:", PUBLIC_URL + "/v1")`}</code>
+          </pre>
+
+          <div className="my-6 rounded-lg overflow-hidden border border-gray-700 shadow-sm">
+            <div className="bg-gray-800 px-3 py-2 flex items-center gap-2 text-xs text-gray-300">
+              <span className="h-3 w-3 rounded-full bg-red-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-yellow-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-green-400" aria-hidden="true"></span>
+              <span className="ml-2">cell output (example)</span>
+            </div>
+            <pre className="bg-gray-900 text-green-300 p-4 overflow-x-auto text-sm"><code>{`Base URL for Hermes: https://brave-otter-sample-words.trycloudflare.com/v1`}</code></pre>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Copy that URL. It is new every time you start the tunnel, which
+            matters later. Quick tunnels are meant for testing — perfect for a
+            personal setup like this, not for anything you&apos;d call
+            production. (ngrok works too if you already use it.)
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 8: Test It From Your Laptop
+          </h2>
+          <p className="mb-4 text-justify">
+            Before involving the agent, prove the endpoint works with a plain
+            request. On your laptop (Linux, macOS, or WSL):
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`export LLAMA_API_KEY="paste-your-key-here"
+export BASE_URL="https://brave-otter-sample-words.trycloudflare.com/v1"
+
+# 1. Is the model there?
+curl -s "$BASE_URL/models" -H "Authorization: Bearer $LLAMA_API_KEY"
+
+# 2. Can it talk?
+curl -s "$BASE_URL/chat/completions" \\
+  -H "Authorization: Bearer $LLAMA_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model": "qwen3.8-27b",
+       "messages": [{"role": "user", "content": "Reply with exactly: tunnel works"}]}'`}</code>
+          </pre>
+
+          <div className="my-6 rounded-lg overflow-hidden border border-gray-700 shadow-sm">
+            <div className="bg-gray-800 px-3 py-2 flex items-center gap-2 text-xs text-gray-300">
+              <span className="h-3 w-3 rounded-full bg-red-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-yellow-400" aria-hidden="true"></span>
+              <span className="h-3 w-3 rounded-full bg-green-400" aria-hidden="true"></span>
+              <span className="ml-2">laptop terminal (trimmed)</span>
+            </div>
+            <pre className="bg-gray-900 text-green-300 p-4 overflow-x-auto text-sm"><code>{`{"object":"list","data":[{"id":"qwen3.8-27b", ... }]}
+
+{"object":"chat.completion","model":"qwen3.8-27b",
+ "choices":[{"message":{"role":"assistant",
+   "reasoning_content":"The user wants an exact phrase...",
+   "content":"tunnel works"}, ... }], ... }`}</code></pre>
+          </div>
+
+          <p className="mb-4 text-justify">
+            Notice <code className="bg-gray-100 px-1 rounded">reasoning_content</code>:
+            Qwen3.8 thinks before it answers by default, and llama-server keeps
+            that thinking separate from the final reply. If you get a{" "}
+            <strong>401</strong>, the key is wrong. A <strong>502/530</strong>{" "}
+            means the tunnel is up but the server behind it isn&apos;t — check{" "}
+            <code className="bg-gray-100 px-1 rounded">/tmp/llama.log</code> on
+            Kaggle.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 9: Install Hermes Agent
+          </h2>
+          <p className="mb-4 text-justify">
+            Hermes Agent is Nous Research&apos;s open-source agent: it chats,
+            runs terminal commands, edits files, browses, and remembers things
+            between sessions. Install it with the official one-liner (Linux,
+            macOS, WSL2). Native Windows has a separate PowerShell installer in
+            the Hermes docs.
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+source ~/.bashrc     # or ~/.zshrc — picks up the new 'hermes' command
+hermes --version`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            As always with <code className="bg-gray-100 px-1 rounded">curl | bash</code>,
+            you can open the script in a browser first to see what it does. The
+            installer sets up its own Python environment, so it won&apos;t touch
+            your system packages.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Step 10: Point Hermes at Your Kaggle Server
+          </h2>
+          <p className="mb-4 text-justify">
+            Run the model wizard and pick the <strong>custom endpoint</strong>{" "}
+            option (the one for vLLM, SGLang, Ollama, or any OpenAI-compatible
+            API):
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`hermes model`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">When it asks, give it:</p>
+          <ul className="list-disc list-inside mb-4 space-y-1">
+            <li>
+              <strong>Base URL:</strong> your tunnel URL{" "}
+              <em>with</em> <code className="bg-gray-100 px-1 rounded">/v1</code>{" "}
+              and <em>without</em>{" "}
+              <code className="bg-gray-100 px-1 rounded">/chat/completions</code>{" "}
+              — Hermes adds that part itself.
+            </li>
+            <li>
+              <strong>API key:</strong> the{" "}
+              <code className="bg-gray-100 px-1 rounded">LLAMA_API_KEY</code>{" "}
+              value from Step 1.
+            </li>
+            <li>
+              <strong>Model:</strong>{" "}
+              <code className="bg-gray-100 px-1 rounded">qwen3.8-27b</code>{" "}
+              (the <code className="bg-gray-100 px-1 rounded">--alias</code> we
+              gave the server).
+            </li>
+            <li>
+              <strong>Context window:</strong>{" "}
+              <code className="bg-gray-100 px-1 rounded">65536</code>. It must
+              match the server&apos;s <code className="bg-gray-100 px-1 rounded">-c</code>,
+              and Hermes refuses anything under 64K.
+            </li>
+          </ul>
+
+          <p className="mb-4 text-justify">
+            Prefer to script it? The same settings can be written directly,
+            which is handy because you&apos;ll update the URL every session:
+          </p>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`hermes config set model.provider custom
+hermes config set model.base_url "https://brave-otter-sample-words.trycloudflare.com/v1"
+hermes config set model.default qwen3.8-27b
+
+hermes config show    # double-check provider, base_url and model`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            Now just run <code className="bg-gray-100 px-1 rounded">hermes</code>{" "}
+            and give it a real task — something like &quot;look at this repo and
+            tell me why the tests fail.&quot; Here is what happens under the
+            hood for every turn:
+          </p>
+
+          <div className="my-6 flex justify-center">
+            <svg
+              viewBox="0 0 700 340"
+              className="w-full max-w-2xl"
+              role="img"
+              aria-label="Sequence diagram of one agent turn. You ask Hermes a question. Hermes sends the messages and tool list to Qwen on Kaggle. Qwen replies with a tool call to run the tests. Hermes runs the command on your laptop and sends the result back. Qwen replies with a final answer, and Hermes shows you the explanation."
+            >
+              <defs>
+                <marker id="sq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#475569" />
+                </marker>
+              </defs>
+
+              <rect x="40" y="16" width="120" height="36" rx="8" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.2" />
+              <text x="100" y="34" textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="600" fill="#334155">You</text>
+              <rect x="270" y="16" width="160" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+              <text x="350" y="34" textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="600" fill="#1e3a8a">Hermes (laptop)</text>
+              <rect x="510" y="16" width="180" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
+              <text x="600" y="34" textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="600" fill="#14532d">Qwen3.8 (Kaggle)</text>
+
+              <line x1="100" y1="52" x2="100" y2="310" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 4" />
+              <line x1="350" y1="52" x2="350" y2="310" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 4" />
+              <line x1="600" y1="52" x2="600" y2="310" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 4" />
+
+              <line x1="100" y1="85" x2="348" y2="85" stroke="#475569" strokeWidth="1.3" markerEnd="url(#sq-arrow)" />
+              <text x="225" y="78" textAnchor="middle" fontSize="12" fill="#334155">&quot;why do the tests fail?&quot;</text>
+
+              <line x1="350" y1="120" x2="598" y2="120" stroke="#475569" strokeWidth="1.3" markerEnd="url(#sq-arrow)" />
+              <text x="475" y="113" textAnchor="middle" fontSize="12" fill="#334155">messages + tool list</text>
+
+              <line x1="600" y1="155" x2="352" y2="155" stroke="#475569" strokeWidth="1.3" strokeDasharray="5 3" markerEnd="url(#sq-arrow)" />
+              <text x="475" y="148" textAnchor="middle" fontSize="12" fill="#334155">tool_call: terminal(&quot;npm test&quot;)</text>
+
+              <rect x="340" y="176" width="20" height="28" rx="3" fill="#fef3c7" stroke="#d97706" strokeWidth="1.2" />
+              <text x="330" y="194" textAnchor="end" fontSize="12" fill="#92400e">runs it on your machine</text>
+
+              <line x1="350" y1="225" x2="598" y2="225" stroke="#475569" strokeWidth="1.3" markerEnd="url(#sq-arrow)" />
+              <text x="475" y="218" textAnchor="middle" fontSize="12" fill="#334155">tool result (test output)</text>
+
+              <line x1="600" y1="260" x2="352" y2="260" stroke="#475569" strokeWidth="1.3" strokeDasharray="5 3" markerEnd="url(#sq-arrow)" />
+              <text x="475" y="253" textAnchor="middle" fontSize="12" fill="#334155">final answer</text>
+
+              <line x1="350" y1="295" x2="102" y2="295" stroke="#475569" strokeWidth="1.3" strokeDasharray="5 3" markerEnd="url(#sq-arrow)" />
+              <text x="225" y="288" textAnchor="middle" fontSize="12" fill="#334155">explanation + suggested fix</text>
+
+              <text x="350" y="332" textAnchor="middle" fontSize="12" fill="#64748b">Every tool call is a round trip through the tunnel, so a long task makes many trips.</text>
+            </svg>
+          </div>
+
+          <p className="mb-4 text-justify">
+            This is why <code className="bg-gray-100 px-1 rounded">--jinja</code>{" "}
+            mattered. The model has to return tool calls in the structured
+            format Hermes expects; the chat template is what teaches the server
+            to parse them. And because the commands run locally, Hermes will ask
+            before doing anything risky — read those prompts, don&apos;t just
+            hit yes.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Every New Session: The 60-Second Restart
+          </h2>
+          <p className="mb-4 text-justify">
+            Kaggle sessions end — after 12 hours at most, sooner if the notebook
+            sits idle — and everything in{" "}
+            <code className="bg-gray-100 px-1 rounded">/tmp</code> disappears.
+            When you come back:
+          </p>
+          <ol className="list-decimal list-inside mb-4 space-y-1">
+            <li>Open the notebook and choose <strong>Run All</strong>.</li>
+            <li>Copy the new tunnel URL from the last cell.</li>
+            <li>Update Hermes with one command:</li>
+          </ol>
+
+          <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4">
+            <code>{`hermes config set model.base_url "https://NEW-URL.trycloudflare.com/v1"`}</code>
+          </pre>
+
+          <p className="mb-4 text-justify">
+            The rebuild and download take the same few minutes each time. If
+            that gets old, you can save the compiled{" "}
+            <code className="bg-gray-100 px-1 rounded">llama-server</code> and
+            the GGUF as a private Kaggle dataset and attach it to the notebook,
+            so the next session just mounts them.
+          </p>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Troubleshooting
+          </h2>
+          <div className="overflow-x-auto mb-4">
+            <table className="min-w-full border border-gray-200 text-sm">
+              <thead className="bg-gray-100">
+                <tr>
+                  <th className="border border-gray-200 px-4 py-2 text-left">Symptom</th>
+                  <th className="border border-gray-200 px-4 py-2 text-left">Likely cause → fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">CUDA out of memory at load</td>
+                  <td className="border border-gray-200 px-4 py-2">Single GPU selected, or quant too big → choose GPU T4 x2, or drop to IQ4_XS</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">One GPU full, the other empty</td>
+                  <td className="border border-gray-200 px-4 py-2">Split flags missing → check <code>--split-mode layer --tensor-split 1,1</code></td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">401 Unauthorized</td>
+                  <td className="border border-gray-200 px-4 py-2">Key mismatch → re-copy the Kaggle secret into Hermes</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">502 / 530 from the tunnel URL</td>
+                  <td className="border border-gray-200 px-4 py-2">Server crashed or session ended → read <code>/tmp/llama.log</code>, rerun</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">Agent prints tool calls as text</td>
+                  <td className="border border-gray-200 px-4 py-2">Server started without <code>--jinja</code> → restart with it</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">Hermes ignores your endpoint</td>
+                  <td className="border border-gray-200 px-4 py-2">Another provider still configured → run <code>hermes config show</code> and confirm <code>provider: custom</code></td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-200 px-4 py-2">Long pause before every reply</td>
+                  <td className="border border-gray-200 px-4 py-2">That&apos;s the model thinking → normal; for quick chats, ask it to be brief</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Honest Limits
+          </h2>
+          <ul className="list-disc list-inside mb-4 space-y-1">
+            <li>
+              <strong>Speed:</strong> T4s are 2018-era cards. A 27B model on
+              them is usable but not snappy, and thinking mode adds a pause
+              before each answer. Great for &quot;go do this task&quot;, less
+              great for rapid back-and-forth.
+            </li>
+            <li>
+              <strong>Quota:</strong> Kaggle gives a weekly GPU allowance (your
+              account settings show the exact hours) and caps each session at
+              12 hours. Stop the session when you&apos;re done so you don&apos;t
+              burn quota on an idle server.
+            </li>
+            <li>
+              <strong>Not a production server:</strong> quick tunnels have no
+              uptime guarantee and the URL changes every run. This is a
+              personal lab, so read Kaggle&apos;s terms and don&apos;t share
+              the endpoint.
+            </li>
+            <li>
+              <strong>Privacy:</strong> your prompts and any file contents the
+              agent sends travel to a Kaggle VM through Cloudflare. Don&apos;t
+              point it at code or data you aren&apos;t allowed to share.
+            </li>
+          </ul>
+
+          <h2 className="font-bold text-xl mb-2 text-blue-600 hover:text-blue-800">
+            Wrapping Up
+          </h2>
+          <p className="mb-4 text-justify">
+            With about a dozen notebook lines and three Hermes commands, you get
+            a strong open agentic model, running on free GPUs, driving a real
+            agent on your own machine. The pieces are all swappable: a different
+            quant, a different model, ngrok instead of Cloudflare, or a paid GPU
+            when you outgrow Kaggle. Once you understand the shape — server,
+            tunnel, OpenAI-compatible client — you can wire up almost any open
+            model to almost any agent.
+          </p>
+          <p className="mb-4 text-justify">
+            Try it, break it, and tell me what you built with it.
+          </p>
+
+          <ul className="flex flex-wrap gap-2 text-sm text-blue-500 mb-4">
+            <li>[AI]</li>
+            <li>[LLM]</li>
+            <li>[Qwen]</li>
+            <li>[Kaggle]</li>
+            <li>[llama.cpp]</li>
+            <li>[Hermes Agent]</li>
+            <li>[Self-Hosting]</li>
+            <li>[Agents]</li>
+          </ul>
+        </div>
+      </>
+    ),
   }
+
 
 ];
 
