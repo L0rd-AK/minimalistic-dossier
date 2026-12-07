@@ -9,11 +9,25 @@
 
 export const booksData = [
   {
+    title: "The Great Gatsby",
+    author: "F. Scott Fitzgerald",
+    description: "A novel about the the quiet agony of endless waiting and the psychological toll of unresolved grief on a middle-class family.",
+    status: "Completed",
+    isReading: false,
+  },
+  {
+    title: "Opekkha",
+    author: "Humayun Ahmed",
+    description: "A novel about the struggles of a young man in a changing society.",
+    status: "Completed",
+    isReading: false,
+  },
+  {
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
     description: "A psychological exploration of morality and redemption.",
-    status: ".....",
-    isReading: true,
+    status: "On Hold",
+    isReading: false,
   },
   {
     title: "The Metamorphosis",
