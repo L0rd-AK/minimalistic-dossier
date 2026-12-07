@@ -37,6 +37,7 @@ export const projectsData = [
   {
     title: "Full-stack Job Finder React app",
     links: [
+      { url: "https://www.youtube.com/watch?v=6VAxmh-2Gcw", label: "Video" },
       { url: "https://jobdoc-de92b.web.app", label: "Live" },
       { url: "https://github.com/L0rd-AK/JobDoc_Frontend", label: "Repo" },
     ],
